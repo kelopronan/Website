@@ -1,95 +1,45 @@
-# Ronan S. Atomos — Portfolio
+# Devansh Tiwary: portfolio
 
-A developer portfolio built with cinematic video backgrounds, 3D liquid glass refractive UI, and multilingual typography. Designed to feel like a high-end product page, not a generic dev site.
+My portfolio site and resume. **[Open the site](https://kelopronan.github.io/Website/)** or **[read the resume (PDF)](public/resume/Devansh-Tiwary-Resume.pdf)**.
 
-**[Live Site →](https://kelopronan.github.io/Website/)**
+## What's on it
 
----
+Every project has its own page, with its own look, an FAQ and one hidden extra.
 
-## Overview
+| Page | What it covers |
+|---|---|
+| [Gradian](https://kelopronan.github.io/Website/gradian.html) | A live browser video studio, and the C++ engine that draws it |
+| [Kiln and G-Lang](https://kelopronan.github.io/Website/kiln.html) | A video renderer and a short language for films, compared with Remotion on one film |
+| [ARGUS](https://kelopronan.github.io/Website/argus.html) | My AI assistant: memory, reasoning, self-upgrades and simulated emotion |
+| [Vortex VFX](https://kelopronan.github.io/Website/vortex.html) | A portfolio for a motion graphics editor, with a 3D grass hill |
+| [VoiceGuard](https://kelopronan.github.io/Website/voiceguard.html) | A prototype that estimates whether a voice is cloned |
+| [Unity shooter](https://kelopronan.github.io/Website/shooter.html) | A game in development, with a small range that shows combat feel |
+| [Personal Database Dashboard](https://kelopronan.github.io/Website/dashboard.html) | An early project, on a page you can query |
+| [Resume](https://kelopronan.github.io/Website/resume.html) | Projects, experience, skills, and how the figures were measured |
 
-This portfolio showcases two core projects — **A.R.G.U.S.**, a terminal-native AI orchestrator, and the **Personality Database Dashboard**, a full-stack developer productivity hub — alongside a technical specifications matrix.
+## Run it
 
-### Pages
-
-| Page | Description |
-|------|-------------|
-| **Landing** | Full-screen cinematic video hero with cycling multilingual title animation |
-| **A.R.G.U.S.** | Evolutionary timeline of an autonomous AI system (V1 → V4.5) |
-| **Personality DB** | Architecture breakdown of an 8-module developer dashboard |
-
----
-
-## Design Language
-
-- **Liquid Glass Realism** — `backdrop-filter: blur(40px)` with layered inset/drop shadows for tactile depth
-- **3D Skeuomorphism** — VanillaTilt card interactions with cursor-reactive glow
-- **Cinematic Video Hero** — Dark abstract liquid metal loop (Pexels, free license)
-- **Cycling Typography** — "I build *systems*" rotates through 6 languages via pure CSS keyframes
-- **Staggered Reveals** — IntersectionObserver-driven entrance animations on scroll
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Build | Vite |
-| Frontend | Vanilla JavaScript, Vanilla CSS |
-| Typography | Inter (sans), Playfair Display (serif), Share Tech Mono (code) |
-| Interactions | VanillaTilt.js, custom cursor glow, CSS keyframe animations |
-| Deployment | GitHub Actions → GitHub Pages |
-
----
-
-## Run Locally
+You need Node.js 22 or newer.
 
 ```bash
-git clone https://github.com/kelopronan/Website.git
-cd Website
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5173/` in your browser.
+Open the address it prints. `npm run build` puts the finished site in `dist/`.
 
-## Build for Production
+## How it's made
 
-```bash
-npm run build
-```
+Plain HTML, CSS and JavaScript, built with Vite. The grass, the brain and the aim trainer use three.js, and lenis smooths the scrolling. Every push to `main` deploys to GitHub Pages.
 
-Output goes to `dist/`.
+- `src/partials/`: the header and footer shared by every page
+- `src/worlds/`: one style file and one script for each page
+- `src/lib.js`: motion control, canvas helpers and the secrets counter
+- `src/snippets/`: the code samples on the Kiln page
+- `docs/resume.html`: the one source for the resume page and the PDF
 
----
-
-## Project Structure
-
-```
-├── index.html              # Landing page with video hero
-├── argus.html              # A.R.G.U.S. evolutionary timeline
-├── personality-db.html     # Personality DB architecture
-├── public/
-│   └── hero-bg.mp4         # Cinematic background video
-├── src/
-│   ├── style.css           # Complete design system
-│   ├── main.js             # Tilt, glow, reveals, ripples
-│   └── canvas-bg.js        # Particle network (legacy)
-├── vite.config.js          # MPA routing + GitHub Pages base path
-└── .github/workflows/
-    └── deploy.yml          # Auto-deploy to GitHub Pages on push
-```
-
----
-
-## License
-
-MIT
-
----
+To update the PDF, open `docs/resume.html` in Chrome, print to PDF, and save it over the file in `public/resume/`.
 
 ## Contact
 
-- **GitHub** — [kelopronan](https://github.com/kelopronan)
-- **LinkedIn** — [Devansh Tiwary](https://www.linkedin.com/in/devansh-tiwary-128967333/)
-- **Email** — devanshtiwary2911@gmail.com
+[devanshtiwary2911@gmail.com](mailto:devanshtiwary2911@gmail.com) or [LinkedIn](https://www.linkedin.com/in/devansh-tiwary-128967333/)

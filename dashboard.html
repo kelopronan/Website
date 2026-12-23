@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Database Dashboard, by Devansh Tiwary</title>
+  <meta name="description" content="An early project: tasks, calendar, focus timer, notes and GitHub activity on one page.">
+  <link rel="canonical" href="https://kelopronan.github.io/Website/dashboard.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Personal Database Dashboard, by Devansh Tiwary">
+  <meta property="og:description" content="An early project: tasks, calendar, focus timer, notes and GitHub activity on one page.">
+  <meta property="og:url" content="https://kelopronan.github.io/Website/dashboard.html">
+  <meta property="og:image" content="https://kelopronan.github.io/Website/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#090908">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="/src/main.js"></script>
+  <link rel="stylesheet" href="/src/worlds/dashboard.css">
+  <script type="module" src="/src/worlds/dashboard.js"></script>
+</head>
+<body class="dashboard" data-hint="Try the one SQL command nobody should run on a real database.">
+<!-- header:Devansh<span> Tiwary</span>|Read the source|https://github.com/kelopronan/Personal-Database-Dashboard -->
+<main id="main" class="wrap">
+
+<div class="hero">
+  <h1>Personal Database Dashboard</h1>
+  <p class="joke">Barbara Gordon ran Oracle. I ran SQLite.</p>
+</div>
+
+<section>
+  <h2>Query this page</h2>
+  <form class="query"><label for="sql">SQL</label><input id="sql" value="SELECT * FROM tools" spellcheck="false" autocapitalize="off" autocomplete="off"><button>Run</button></form>
+  <div class="tries"><button type="button">SELECT * FROM stack</button><button type="button">SELECT tool FROM tools LIMIT 3</button><button type="button">SELECT * FROM secrets</button></div>
+  <div id="result" aria-live="polite"><p>Tasks, calendar, focus timer, notes, GitHub activity and an AI assistant.</p></div>
+</section>
+
+<section>
+  <h2>It lost its server in the divorce.</h2>
+  <p>It began on Node.js, Express and SQLite. Now it is a static site, and it says it has never been happier.</p>
+</section>
+
+<section>
+  <h2>SELECT answer FROM faq</h2>
+  <div class="rows">
+  <details name="faq"><summary><b>1</b><span>Why build your own?</span><i></i></summary><p>I wanted tasks, notes and a timer in one place. I built it to avoid doing the tasks.</p></details>
+  <details name="faq"><summary><b>2</b><span>Is there still a database?</span><i></i></summary><p>No. We had a good relationship, but it was too relational.</p></details>
+  <details name="faq"><summary><b>3</b><span>Would you build it like this today?</span><i></i></summary><p>No. But you don't delete your baby photos.</p></details>
+  <details name="faq"><summary><b>4</b><span>Is the box above a real database?</span><i></i></summary><p>No. It reads a little SQL and fakes the rest. Junior developer energy.</p></details>
+  </div>
+</section>
+<a class="next to-gradian" href="./gradian.html"><div><span>Back to the big one</span><b>Gradian</b></div></a>
+</main>
+<!-- footer -->
+<div id="rollback" role="dialog" aria-label="Table dropped" hidden><p><strong>Query OK.</strong> The page was dropped. So was my heart.</p><button type="button">Roll back</button></div>
+</body>
+</html>

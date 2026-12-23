@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiln and G-Lang, by Devansh Tiwary</title>
+  <meta name="description" content="Kiln renders video from code. G-Lang describes a film in short lines. One film compared with Remotion: 82% fewer tokens, 64% with the guide included.">
+  <link rel="canonical" href="https://kelopronan.github.io/Website/kiln.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kiln and G-Lang, by Devansh Tiwary">
+  <meta property="og:description" content="Kiln renders video from code. G-Lang describes a film in short lines. One film compared with Remotion: 82% fewer tokens, 64% with the guide included.">
+  <meta property="og:url" content="https://kelopronan.github.io/Website/kiln.html">
+  <meta property="og:image" content="https://kelopronan.github.io/Website/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#090908">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="/src/main.js"></script>
+  <link rel="stylesheet" href="/src/worlds/kiln.css">
+  <script type="module" src="/src/worlds/kiln.js"></script>
+</head>
+<body class="kiln" data-hint="A kiln needs one thing. Write it as a text line in the editor: text &quot;fire&quot;.">
+<!-- header:devansh|gradian.site/kiln|https://www.gradian.site/kiln -->
+<main id="main" class="wrap">
+
+<div class="hero">
+  <h1>Write it. Fire it.</h1>
+  <p class="joke">Eitri forged Mjolnir. I forge MP4s. We both ruin our wrists.</p>
+</div>
+
+<div class="furnace">
+  <canvas role="img" aria-label="The film drawn from the code"></canvas>
+  <div class="pen"><pre aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="G-Lang film, edit it and it plays beside this box">scene 3s bg-[#7a2410]
+  text "Write a line." in up @.2 each .03 letter
+  text "Get a film." text-[96px] in up @.9 each .05 letter
+  count 0 103 "# lines" text-[44px] text-[#ffc07a] in fade @1.5 1.2s</textarea></div>
+  <div class="furnace-bar"><button type="button" id="replay">Play again</button><button type="button" id="next-film">Another film</button><span>Go on, edit it. This is a tiny G-Lang made for this page.</span><span id="furnace-error" role="status"></span></div>
+</div>
+
+<section style="padding-top:8rem">
+  <h2 data-rise>Same film. One of us typed less.</h2>
+  <p class="joke">Drag the handle. Remotion is on the right, and so is my respect for it.</p>
+  <div class="player" data-rise>
+    <div class="screens">
+      <video muted playsinline preload="metadata" poster="./media/film-kiln.webp" aria-label="The product film made in Kiln, silent"><source src="./media/film-kiln.mp4" type="video/mp4"></video>
+      <video muted playsinline preload="metadata" poster="./media/film-remotion.webp" aria-label="The same film made in Remotion, silent"><source src="./media/film-remotion.mp4" type="video/mp4"></video>
+      <span class="label l">Kiln</span><span class="label r">Remotion</span>
+      <input class="wipe" type="range" min="0" max="100" value="50" aria-label="Compare Kiln and Remotion"><div class="grip" aria-hidden="true"></div>
+    </div>
+    <div class="deck"><button type="button" id="play" aria-label="Play"></button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="clock">0:00 / 0:28</span></div>
+  </div>
+  <div class="duel">
+    <div><h3><span>Tokens to write it</span> <em>82% fewer</em></h3><dl><dt class="sr">Kiln</dt><dd class="k" style="--v:0.179"><span>Kiln</span>2,533</dd><dt class="sr">Remotion</dt><dd style="--v:1"><span>Remotion</span>14,161</dd></dl></div>
+    <div><h3><span>Tokens, guide included</span> <em>64% fewer</em></h3><dl><dt class="sr">Kiln</dt><dd class="k" style="--v:0.361"><span>Kiln</span>5,109</dd><dt class="sr">Remotion</dt><dd style="--v:1"><span>Remotion</span>14,161</dd></dl></div>
+    <div><h3><span>Lines of code</span> <em>83% fewer</em></h3><dl><dt class="sr">Kiln</dt><dd class="k" style="--v:0.171"><span>Kiln</span>103</dd><dt class="sr">Remotion</dt><dd style="--v:1"><span>Remotion</span>602</dd></dl></div>
+    <div><h3><span>Render time</span> <em>55% less</em></h3><dl><dt class="sr">Kiln</dt><dd class="k" style="--v:0.446"><span>Kiln</span>62 s</dd><dt class="sr">Remotion</dt><dd style="--v:1"><span>Remotion</span>139 s</dd></dl></div>
+  </div>
+  <p class="note" style="margin-top:2rem">One film, one machine, 1920 × 1080 at 60 fps with two render workers. Quality looked similar to my eyes, which are biased.</p>
+</section>
+
+<section>
+  <h2 data-rise>Four lines walk into a bar chart.</h2>
+  <p class="joke">Both of these draw "Paid in 2 days". The React one also has helpers standing outside.</p>
+  <div class="versus">
+    <div class="g"><div><h3>G-Lang</h3><pre><!-- code:glang --></pre></div></div>
+    <div class="react"><div><h3>React</h3><pre><!-- code:react --></pre></div></div>
+  </div>
+</section>
+
+<section class="why">
+  <h2 data-rise>Why a new language?</h2>
+  <p class="joke">Because the world had only 9,000 of them.</p>
+  <div class="reasons">
+    <div data-rise><b>Shorter</b><p>AI pays per token. So I made it a language with nothing to say and a great way of saying it.</p></div>
+    <div data-rise><b>Open</b><p>Almost any number can be a formula. Almost anything can move. No templates to outgrow.</p></div>
+    <div data-rise><b>Friendly</b><p>React, HTML, Tailwind and Remotion projects run too. Kiln takes all clay.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 data-rise>Ask the kiln</h2>
+  <div class="ask">
+  <details name="faq"><summary>"Why not just use Remotion?"</summary><p>Remotion is good. I wanted less typing. I am a programmer, laziness is the craft.</p></details>
+  <details name="faq"><summary>"Is 82% true for every film?"</summary><p>No. One film, one machine. Count the guide and it is 64%. I prefer my numbers well done, not cooked.</p></details>
+  <details name="faq"><summary>"Do I have to learn G-Lang?"</summary><p>No. Bring React or HTML. G-Lang is the shortcut, not the toll.</p></details>
+  <details name="faq"><summary>"Can I use it today?"</summary><p>It is in closed beta. The door is shut, but it is warm.</p></details>
+  <details name="faq"><summary>"Why is it called Kiln?"</summary><p>You put something soft in, and it comes out hard. Please be mature about this.</p></details>
+  </div>
+</section>
+<a class="next to-argus" href="./argus.html"><div><span>It has a mind of its own</span><b>ARGUS</b></div></a>
+</main>
+<!-- footer -->
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Devansh Tiwary - Resume</title>
+<meta name="author" content="Devansh Tiwary"><meta name="description" content="Resume of Devansh Tiwary, software developer: creative tools, rendering engines and AI systems.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:11mm 15mm}*{box-sizing:border-box}
+body{margin:0 auto;max-width:180mm;font:9.3pt/1.4 Inter,Arial,sans-serif;color:#1b1b1a}
+h1{font:500 27pt/1.1 'Playfair Display',Georgia,serif;margin:0}
+.role{font-size:11pt;margin:4pt 0 5pt}.links{font-size:9pt;margin:0;color:#444}
+a{color:inherit;text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:2px}
+h2{font:500 14pt/1.2 'Playfair Display',Georgia,serif;margin:10pt 0 4pt;padding-top:6pt;border-top:.6pt solid #bbb;break-after:avoid}
+h3{font-size:10.4pt;font-weight:600;margin:7pt 0 1pt;break-after:avoid}h3 span{font-weight:400;color:#555}
+p{margin:0 0 3pt}ul{margin:2pt 0 0;padding-left:12pt}li{margin:0 0 2.4pt;break-inside:avoid}.meta{break-after:avoid;color:#555;font-size:9pt}
+table{border-collapse:collapse;width:100%}td{padding:2.2pt 0;vertical-align:top}td:first-child{width:36mm;font-weight:600}
+</style></head><body>
+<h1>Devansh Tiwary</h1>
+<p class="role">Software developer. Creative tools, rendering engines and AI systems.</p>
+<p class="links"><a href="mailto:devanshtiwary2911@gmail.com">devanshtiwary2911@gmail.com</a> &nbsp;|&nbsp; <a href="https://github.com/kelopronan">github.com/kelopronan</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/devansh-tiwary-128967333/">linkedin.com/in/devansh-tiwary-128967333</a> &nbsp;|&nbsp; <a href="https://kelopronan.github.io/Website/">Portfolio</a></p>
+
+<h2>Summary</h2>
+<p>I build products end to end. My main one is Gradian, a video captioning and editing studio that is live and takes payments. Behind it are a C++ graphics engine, a video renderer (Kiln) and a small language for describing films (G-Lang). I also build ARGUS, a personal AI assistant that lives on my Windows PC.</p>
+<p>I work with AI coding agents every day: I set the design, architecture and quality bar, direct the build, then test and correct the result.</p>
+
+<h2>Selected results</h2>
+<ul>
+<li>Took Gradian from first commit (July 2026) to a live product with subscriptions, across about 685 commits.</li>
+<li>Cut the source needed for one 28-second product film by 82%, from 14,161 tokens in Remotion to 2,533 in G-Lang, at similar visual quality. The render took 62 s against 139 s.</li>
+<li>Brought shader compile time on an integrated Intel GPU from 22 s to 0.2&ndash;0.4 s for flat gradient styles by giving each style its own program.</li>
+<li>Gave ARGUS a way to write new code for itself. Of the 18 modules it planned, 15 passed automatic checks and 3 were rejected.</li>
+</ul>
+
+<h2>Projects</h2>
+<h3>Gradian <span>| Founder and developer | July 2026 to present | <a href="https://www.gradian.site">gradian.site</a></span></h3>
+<p class="meta">TypeScript, JavaScript, React, Next.js, C++, WebAssembly, WebGL, WebCodecs</p>
+<ul>
+<li>Browser studio for editable English and Hinglish captions, with cutting, colour, audio, motion graphics and export.</li>
+<li>Runs accounts, subscriptions, regional pricing and plan-based access in production.</li>
+<li>Extended it with a Windows desktop editor, now in beta. It adds multicam, motion tracking, colour nodes, speed ramps and a render queue.</li>
+</ul>
+<h3>Gradian Engine <span>| C++ graphics and media engine</span></h3>
+<p class="meta">C++, OpenGL ES 3, GLSL, Emscripten, CMake, FreeType, HarfBuzz</p>
+<ul>
+<li>About 32,000 lines of C++ that draw video layers, text, effects and transitions. The same code runs in the browser through WebAssembly and builds natively for Windows.</li>
+<li>Handles compositing, distance-field text, colour, audio mixing, tracking and ray-marched 3D gradients.</li>
+<li>Covered by native tests and by browser tests that compare playback and export.</li>
+</ul>
+<h3>Kiln and G-Lang <span>| Video renderer and film language | <a href="https://www.gradian.site/kiln">gradian.site/kiln</a></span></h3>
+<p class="meta">JavaScript, React, Tailwind CSS, headless Chromium, 3D rendering</p>
+<ul>
+<li>Kiln renders video from code: React, HTML, CSS, Tailwind and 3D. It accepts projects written for the Remotion API.</li>
+<li>G-Lang describes a film in short, readable lines, so a person or an AI model writes far less. Most values can be a formula or change over time.</li>
+<li>Tested one film in both tools: 103 lines in G-Lang against 602 in Remotion. Counting the G-Lang guide as well, it still needed 64% fewer tokens.</li>
+</ul>
+<h3>ARGUS <span>| Personal AI assistant for Windows | 2026 to present</span></h3>
+<p class="meta">Python, React, SQLite, Windows UI Automation, Chrome DevTools Protocol, several language model providers</p>
+<ul>
+<li>Desktop app of about 16,000 lines of Python. It chats, researches, controls Windows apps and a browser, and searches local files, with risk-tiered tools and undo.</li>
+<li><b>Self-upgrade:</b> reads its own source, plans modules and writes them one at a time. Each is checked for syntax, forbidden access and a clean import, with up to three attempts. New code can't touch its personality or memory files, and replaced files are backed up.</li>
+<li><b>Emotion model:</b> tracks six short-term feelings that fade at different rates, plus eight long-term traits of its bond with the user. Together they set mood and tone. It is simulated affect, designed to make a long-running assistant consistent.</li>
+<li><b>Self-directed personality:</b> adjusts seven of its own traits without approval. Each change is validated, backed up and kept separate from permissions and private data.</li>
+<li><b>Reasoning modes:</b> Council has several models answer separately and review each other. Eureka generates ideas, attacks them, combines the survivors and checks whether the result already exists.</li>
+</ul>
+<h3>Vortex VFX <span>| Portfolio site for a motion graphics editor | November 2026 | <a href="https://www.vortexvfx.info">vortexvfx.info</a></span></h3>
+<p class="meta">Next.js, TypeScript, three.js</p>
+<ul><li>Designed and built the live site: a 3D grass hill opening, scroll-driven transitions, a film gallery and practical editing tips.</li>
+<li>Added a local upload tool, so new films go in without editing code.</li></ul>
+<h3>VoiceGuard <span>| Voice-clone detection prototype | <a href="https://github.com/kelopronan/VoiceGuard-">source</a></span></h3>
+<ul><li>Records or accepts audio and returns a trust score with reasons, using acoustic heuristics and an optional hosted model. Python, FastAPI, WebSockets, librosa, Next.js, TypeScript.</li></ul>
+<h3>Personal Database Dashboard <span>| Productivity dashboard | <a href="https://github.com/kelopronan/Personal-Database-Dashboard">source</a></span></h3>
+<ul><li>Tasks, calendar, focus timer, notes, GitHub activity and an AI assistant in one page. Started on Node.js, Express and SQLite, then adapted to run as a static site. JavaScript, Tailwind CSS, Chart.js.</li></ul>
+<h3>Unity shooter <span>| Game in development</span></h3>
+<p class="meta">Unity, C#</p>
+<ul><li>A shooter I am building in Unity. Current work is on movement and making combat feel good.</li></ul>
+
+<h2>Experience</h2>
+<h3>Vortex Co <span>| Chief Technology Officer | December 2026 to present</span></h3>
+<ul><li>Lead technical direction for a creative technology agency covering design, video, web and app development, and AI automation.</li></ul>
+
+<h2>Skills</h2>
+<table>
+<tr><td>Main languages</td><td>TypeScript, JavaScript, Python, C, HTML, CSS</td></tr>
+<tr><td>Working knowledge</td><td>C++, C#, Java, SQL, GLSL</td></tr>
+<tr><td>Learning</td><td>Rust</td></tr>
+<tr><td>Web</td><td>React, Next.js, Node.js, Express, FastAPI, Tailwind CSS, three.js, Vite</td></tr>
+<tr><td>Graphics and media</td><td>WebGL, OpenGL ES, WebAssembly, WebCodecs, FFmpeg, Canvas</td></tr>
+<tr><td>AI systems</td><td>Agents and tool use, multi-model routing, retrieval, long-term memory, prompt design, AI-assisted development</td></tr>
+<tr><td>Tools</td><td>Git, GitHub Actions, CMake, SQLite, Playwright, Unity, Unreal Engine</td></tr>
+</table>
+
+<h2>How the figures were measured</h2>
+<p class="meta">Film comparison: one 28-second film, 1920 &times; 1080 at 60 fps, one machine, two render workers. Comments excluded; tokens counted with an open tokenizer. Line counts are from the source trees in December 2026 and include tests for the engine. The ARGUS checks confirm that a module parses, avoids protected data and imports; they do not prove every feature works. The Gradian and ARGUS source is private and can be shown on request.</p>
+</body></html>

@@ -1,0 +1,5 @@
+scene 2.9s
+  row as state absolute inset-0 fill rounded-none justify-center items-end pb-[361px] gap-10 text-[220px] big leading-none
+    text "Paid in" in up @.35 each .035 letter
+    count 30 2 "#" text-[460px] leading-[.78] w-[560px] text-center > w-[290px] @1.35-2.05 in up @.45 1.3s
+    text "days" in up @.55 each .035 letter

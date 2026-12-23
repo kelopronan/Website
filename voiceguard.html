@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoiceGuard, by Devansh Tiwary</title>
+  <meta name="description" content="A prototype that listens to a voice and estimates whether it is a person or a clone, with reasons.">
+  <link rel="canonical" href="https://kelopronan.github.io/Website/voiceguard.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VoiceGuard, by Devansh Tiwary">
+  <meta property="og:description" content="A prototype that listens to a voice and estimates whether it is a person or a clone, with reasons.">
+  <meta property="og:url" content="https://kelopronan.github.io/Website/voiceguard.html">
+  <meta property="og:image" content="https://kelopronan.github.io/Website/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#090908">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="/src/main.js"></script>
+  <link rel="stylesheet" href="/src/worlds/voiceguard.css">
+  <script type="module" src="/src/worlds/voiceguard.js"></script>
+</head>
+<body class="voiceguard" data-hint="Real voices are never perfect. What if one was? Try zero.">
+<!-- header:Devansh<span> Tiwary</span>|Read the source|https://github.com/kelopronan/VoiceGuard- -->
+<main id="main" class="wrap">
+
+<div class="hero" style="padding-bottom:2.5rem">
+  <h1>Voice<br>Guard</h1>
+  <p class="joke">Commander Cody sounded loyal too. Always check the clones.</p>
+</div>
+<canvas id="trace" aria-hidden="true"></canvas>
+
+<section>
+  <h2 data-rise>Try to fool it</h2>
+  <p>Drag the pens to shape a voice. These are the project's real rules, for three of its six checks.</p>
+  <div class="machine">
+    <div>
+      <label for="pitch"><span>Pitch movement</span><output id="pitch-out" for="pitch"></output></label><div class="strip"><canvas aria-hidden="true"></canvas><input id="pitch" type="range" min="0" max="50" value="16"></div><label for="jitter"><span>Natural tremor</span><output id="jitter-out" for="jitter"></output></label><div class="strip"><canvas aria-hidden="true"></canvas><input id="jitter" type="range" min="0" max="250" value="25"></div><label for="noise"><span>Hiss</span><output id="noise-out" for="noise"></output></label><div class="strip"><canvas aria-hidden="true"></canvas><input id="noise" type="range" min="0" max="40" value="8"></div>
+    </div>
+    <div>
+      <svg viewBox="0 0 200 116" aria-hidden="true"><path d="M14 100A86 86 0 0 1 186 100" fill="none" stroke="#26201a" stroke-width="2"/><path d="M14 100A86 86 0 0 1 60 24" fill="none" stroke="#b3261e" stroke-width="9"/><path d="M103 14A86 86 0 0 1 186 100" fill="none" stroke="#1f6b3a" stroke-width="9"/><g id="needle"><path d="M98 100 100 22 102 100Z" fill="#26201a" stroke="#26201a" stroke-width="2"/></g><circle cx="100" cy="100" r="8" fill="#26201a"/></svg>
+      <div role="status"><p id="verdict"></p><p id="score"></p></div>
+      <button type="button" id="hear">Hear this voice</button>
+      <ul class="reasons"></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 data-rise>How it works</h2>
+  <ul class="cols">
+    <li data-rise><h3>Listen</h3><p>Record or upload. It is a great listener. Low bar, but still.</p></li>
+    <li data-rise><h3>Measure</h3><p>Pitch, tremor, tone, hiss, change and loudness.</p></li>
+    <li data-rise><h3>Explain</h3><p>Every check votes, and shows its reasons. Democracy, with receipts.</p></li>
+  </ul>
+  <p class="note">Python, FastAPI, WebSockets, librosa and Next.js. Made for the IIT BHU Hackathon 2026.</p>
+</section>
+
+<section>
+  <h2 data-rise>Under questioning</h2>
+  <div class="exam">
+  <details name="faq" class="maybe"><summary><b>Q1</b><span>Does it catch every clone?</span><i>HONEST</i></summary><p>No. It is a prototype. A good clone could pass, and so did half my batch.</p></details>
+  <details name="faq" class="maybe"><summary><b>Q2</b><span>How accurate is it?</span><i>HONEST</i></summary><p>I have no published figure, so I won't invent one. That would be synthetic.</p></details>
+  <details name="faq"><summary><b>Q3</b><span>Why show reasons, not just a score?</span><i>TRUE</i></summary><p>A number asks for blind trust. Reasons let you argue back.</p></details>
+  <details name="faq"><summary><b>Q4</b><span>Does this page listen to me?</span><i>TRUE, OUCH</i></summary><p>No. It never asks for your microphone. Nobody listens to me either.</p></details>
+  </div>
+</section>
+<a class="next to-shooter" href="./shooter.html"><div><span>Take your best shot</span><b>Unity shooter</b></div></a>
+</main>
+<!-- footer -->
+</body>
+</html>

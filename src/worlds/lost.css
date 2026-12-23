@@ -1,0 +1,10 @@
+/* 404: dust that never settles on the right page. */
+.lost { --bg: #050506; --ink: #f4f6f8; --mute: #b3bac2; --gold: #c3d0dc; --line: #ffffff24; overflow-x: hidden; }
+@media (prefers-reduced-motion: no-preference) { .js[data-motion=on] .lost .top nav { transform-origin: 8% 50%; animation: hang 3.4s ease-in-out infinite alternate; } }
+@keyframes hang { from { rotate: 5deg; } to { rotate: 10deg; } }
+.lost main { width: 100%; }
+#dust { width: 100%; height: min(62svh, 40rem); display: block; border: 0; padding: 0; background: none; cursor: pointer; }
+#dust canvas { width: 100%; height: 100%; display: block; }
+.lost .words { width: min(1120px, 100% - 2.5rem); margin: 0 auto 4rem; min-height: 15rem; }
+.lost h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+.lost .lede { margin-top: 1rem; }

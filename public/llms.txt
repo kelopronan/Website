@@ -1,0 +1,22 @@
+# Devansh Tiwary
+
+> Software developer who builds creative tools, rendering engines and AI systems. Directs AI coding agents through much of the build, then tests and corrects the result.
+
+## Pages
+- [Resume](https://kelopronan.github.io/Website/resume.html): projects, experience, skills and how figures were measured
+- [Resume PDF](https://kelopronan.github.io/Website/resume/Devansh-Tiwary-Resume.pdf)
+- [Gradian](https://kelopronan.github.io/Website/gradian.html): live browser video studio with a C++ engine
+- [Kiln and G-Lang](https://kelopronan.github.io/Website/kiln.html): video renderer and film language, compared with Remotion on one film
+- [ARGUS](https://kelopronan.github.io/Website/argus.html): AI assistant with checked self-upgrades and simulated emotion
+
+## Links
+- https://www.gradian.site
+- https://www.vortexvfx.info
+- https://github.com/kelopronan
+- https://www.linkedin.com/in/devansh-tiwary-128967333/
+
+## More project pages
+- https://kelopronan.github.io/Website/vortex.html : Vortex VFX, a portfolio site with a three.js grass field
+- https://kelopronan.github.io/Website/voiceguard.html : VoiceGuard, a voice-clone detection prototype
+- https://kelopronan.github.io/Website/shooter.html : a shooter in development in Unity and C#
+- https://kelopronan.github.io/Website/dashboard.html : Personal Database Dashboard, an early project

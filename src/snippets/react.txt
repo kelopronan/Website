@@ -1,0 +1,31 @@
+const Statement: React.FC = () => {
+  const t = useTime();
+  const count = Math.round(30 - 28 * (1 - (1 - move(t, 0.45, 1.75, 0, 1, Easing.linear)) ** 4));
+  const y = (1 - move(t, 0.45, 1.75, 0, 1, out)) * 112;
+  return (
+    <div
+      style={{
+        ...place(mixRect(CHIP, FULL, move(t, 0, 0.9))), background: C.green, overflow: 'hidden',
+      }}
+    >
+      <div
+        style={{
+          ...row, ...display, position: 'absolute', left: '50%', top: '50%', width: 1920, height: 1080,
+          transform: 'translate(-50%, -50%)', justifyContent: 'center', alignItems: 'flex-end', paddingBottom: 361,
+          gap: 40, fontSize: 220, lineHeight: 1, color: '#fff',
+        }}
+      >
+        <Up text="Paid in" at={0.35} />
+        <div
+          style={{
+            fontSize: 460, lineHeight: 0.78, width: move(t, 1.35, 2.05, 560, 290), textAlign: 'center',
+            fontVariantNumeric: 'tabular-nums', transform: `translateY(${y}%)`, clipPath: `inset(-30% -20% ${y - 14}% -20%)`,
+          }}
+        >
+          {count}
+        </div>
+        <Up text="days" at={0.55} />
+      </div>
+    </div>
+  );
+};

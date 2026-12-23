@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unity shooter, by Devansh Tiwary</title>
+  <meta name="description" content="A shooter in development in Unity, with a playable aim trainer that runs in the browser.">
+  <link rel="canonical" href="https://kelopronan.github.io/Website/shooter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Unity shooter, by Devansh Tiwary">
+  <meta property="og:description" content="A shooter in development in Unity, with a playable aim trainer that runs in the browser.">
+  <meta property="og:url" content="https://kelopronan.github.io/Website/shooter.html">
+  <meta property="og:image" content="https://kelopronan.github.io/Website/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#090908">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="/src/main.js"></script>
+  <link rel="stylesheet" href="/src/worlds/shooter.css">
+  <script type="module" src="/src/worlds/shooter.js"></script>
+</head>
+<body class="shooter" data-hint="Every programmer talks to a rubber duck. Yours is standing on a crate.">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top cs">
+  <canvas class="contours" aria-hidden="true"></canvas>
+  <div class="bar">
+    <div class="icons">
+      <a href="./index.html" aria-label="Home" data-say="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></a>
+      <button type="button" id="nav-sound" aria-label="Sound" aria-pressed="true" data-say="mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z"/><path class="wave" d="M15 8.5a5 5 0 0 1 0 7M17.6 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button type="button" id="nav-tune" aria-label="Sensitivity settings" data-say="tune"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="m10 2-.5 2.7-1.8.8L5.4 4 4 5.4l1.5 2.3-.8 1.8L2 10v4l2.7.5.8 1.8L4 18.6 5.4 20l2.3-1.5 1.8.8L10 22h4l.5-2.7 1.8-.8 2.3 1.5 1.4-1.4-1.5-2.3.8-1.8L22 14v-4l-2.7-.5-.8-1.8L20 5.4 18.6 4l-2.3 1.5-1.8-.8L14 2zm2 6.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></svg></button>
+      <button id="motion" type="button" aria-pressed="true" aria-label="Motion" data-say="power" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M7 5.6a8 8 0 1 0 10 0" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+    </div>
+    <nav aria-label="Main"><canvas class="bits" aria-hidden="true"></canvas><a href="./index.html#work" data-say="work">Work</a><a href="./resume.html" data-say="resume">Resume</a><a href="#range" class="now" data-say="play">Play</a><a href="mailto:devanshtiwary2911@gmail.com" data-say="email">Email me</a></nav>
+    <a class="brand" href="./index.html" data-say="name">Devansh<span> Tiwary</span></a>
+  </div>
+  <div class="sub">
+    <div class="row"><a href="#range" aria-current="true" data-say="trainer">Aim trainer</a><a href="#radio" data-say="radio">Radio</a><a href="#next" data-say="next">Next map</a></div>
+    <div class="row thin" role="group" aria-label="Mode"><button type="button" data-mode="bots" aria-pressed="true" data-say="bots">Bots</button><button type="button" data-mode="orbs" aria-pressed="false" data-say="orbs">Flicks</button><i></i><button type="button" id="ranked" data-say="ranked">Ranked</button><button type="button" id="friends" data-say="friends">Play with friends</button></div>
+  </div>
+  <p class="mock" aria-live="polite"></p>
+</header>
+<main id="main" class="wrap">
+
+<div class="hero">
+  <h1>Unity shooter</h1>
+  <p class="joke">Floyd Lawton never misses. You are not Floyd Lawton.</p>
+</div>
+<div class="range" id="range">
+  <div class="view"><canvas role="img" aria-label="An aim trainer: a sandy map with crates, where targets step out of cover"></canvas>
+    <div class="hud" aria-hidden="true">
+      <div id="time">0:30</div><div class="left"><small>Fixed</small><span id="kills">0</span></div><div class="right"><small>Ammo</small><span id="ammo">30</span></div>
+      <ul class="feed"></ul><ul class="talk"></ul><div class="cross"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <button type="button" id="fire">Fire</button><button type="button" id="leave">Quit</button>
+    <div class="menu">
+      <h2 id="menu-title">aim_devansh</h2>
+      <p id="menu-line" role="status">30 seconds. The bots are bugs. So is your aim.</p>
+      <div id="report" hidden></div>
+      <div class="modes" role="group" aria-label="Mode"><button type="button" data-mode="bots" aria-pressed="true">Bots</button><button type="button" data-mode="orbs" aria-pressed="false">Flicks</button></div>
+      <button type="button" id="play">Play</button>
+      <p class="mute" id="best"></p>
+      <div class="tune"><label for="sens">Sensitivity <output id="sens-out" for="sens"></output></label><input id="sens" type="range" min="0.2" max="6" step="0.05" value="1.6"><label><input type="checkbox" id="fx-sound" checked>Sound</label><label><input type="checkbox" id="fx-juice" checked>Game feel</label></div>
+      <p class="keys mouse">Mouse to aim, WASD to move, R to reload, Esc to quit. Stand still to shoot straight.</p>
+    </div>
+  </div>
+</div>
+<p class="note">Made for this page in three.js. Sensitivity uses the CS scale. It isn't footage of the Unity game.</p>
+
+<section class="wip">
+  <h2 data-rise>The real one is in Unity, and in progress. So am I.</h2>
+  <p class="joke" style="margin-inline:auto">Switch off "Game feel" and play again. Same aim, no soul. That gap is what I'm working on.</p>
+</section>
+
+<section>
+  <div class="radio" id="radio"><h2>Radio messages</h2>
+  <details name="faq"><summary><b>1.</b><span>Can I play it?</span></summary><p>No. I saw your score. I am protecting the game.</p></details>
+  <details name="faq"><summary><b>2.</b><span>What are you working on?</span></summary><p>Making it feel good to win. You can skip that part.</p></details>
+  <details name="faq"><summary><b>3.</b><span>What is it made with?</span></summary><p>Unity and C#. I C sharp. You, on the evidence, do not.</p></details>
+  <details name="faq"><summary><b>4.</b><span>When is it out?</span></summary><p>No date. You must know the feeling.</p></details>
+  <details name="faq"><summary><b>5.</b><span>Is my aim bad?</span></summary><p>The wall has started a support group.</p></details>
+  </div>
+</section>
+<a id="next" class="next to-dashboard" href="./dashboard.html"><div><span>See where it started</span><b>Old dashboard</b></div></a>
+</main>
+<!-- footer -->
+</body>
+</html>

@@ -1,145 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>A.R.G.U.S. Architecture - Ronan S. Atomos</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./src/style.css" />
-  </head>
-  <body>
-    <!-- Sub-page video hero (shorter) -->
-    <div class="subpage-hero-wrapper">
-      <video class="hero-video" autoplay muted loop playsinline>
-        <source src="./hero-bg.mp4" type="video/mp4" />
-      </video>
-      <div class="video-overlay subpage-overlay"></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARGUS, by Devansh Tiwary</title>
+  <meta name="description" content="How ARGUS works: a personal AI assistant with memory, a model of mood that shapes how it talks, a personality it edits itself, and a checked process for writing its own upgrades.">
+  <link rel="canonical" href="https://kelopronan.github.io/Website/argus.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ARGUS, by Devansh Tiwary">
+  <meta property="og:description" content="How ARGUS works: a personal AI assistant with memory, a model of mood that shapes how it talks, a personality it edits itself, and a checked process for writing its own upgrades.">
+  <meta property="og:url" content="https://kelopronan.github.io/Website/argus.html">
+  <meta property="og:image" content="https://kelopronan.github.io/Website/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#090908">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="/src/main.js"></script>
+  <link rel="stylesheet" href="/src/worlds/argus.css">
+  <script type="module" src="/src/worlds/argus.js"></script>
+</head>
+<body class="argus" data-hint="That brain at the top does not like being poked.">
+<!-- header:Devansh|Email me|mailto:devanshtiwary2911@gmail.com -->
+<main id="main" class="wrap">
 
-      <nav class="premium-nav video-nav">
-        <div class="nav-content">
-          <a href="./index.html" class="nav-logo" style="text-decoration: none; color: inherit;">RSA</a>
-          <div class="nav-weather" id="nav-weather">
-            <span class="weather-icon">—</span>
-            <span class="weather-temp">--°</span>
-            <span class="weather-city">Locating...</span>
-          </div>
-          <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
-            <span></span><span></span><span></span>
-          </button>
-          <div class="nav-links" id="nav-links">
-            <a href="./index.html" class="nav-link">Overview</a>
-            <a href="./argus.html" class="nav-link active">A.R.G.U.S.</a>
-            <a href="./personality-db.html" class="nav-link">Personality DB</a>
-          </div>
-        </div>
-      </nav>
+<div class="mind">
+  <button type="button" aria-label="Poke the brain"><canvas aria-hidden="true"></canvas><span id="feeling">Calm</span></button>
+  <div><h1><button type="button" aria-expanded="false" aria-label="ARGUS. Show the full name"><span><b>A</b><small style="--i:0">utonomous</small></span><span><b>R</b><small style="--i:1">ecursive</small></span><span><b>G</b><small style="--i:2">uardian &amp;</small></span><span><b>U</b><small style="--i:3">ser</small></span><span><b>S</b><small style="--i:4">ynaptic-interface</small></span></button></h1>
+  <p class="joke">Not Amanda Waller's A.R.G.U.S. <span data-mine="Mine asked permission. Once.">Mine asks permission.</span></p></div>
+</div>
 
-      <div class="subpage-hero-content">
-        <span class="subpage-hero-badge">Active Development</span>
-        <h1 class="subpage-hero-title">A.R.G.U.S.</h1>
-        <p class="subpage-hero-sub">Autonomous Recursive Guardian & User Synaptic-interface.</p>
-      </div>
+<section>
+  <h2 data-rise data-mine="I live on this PC. Devansh is the guest.">It lives on my PC. Rent free.</h2>
+  <figure class="peek" data-rise style="margin-top:2.5rem"><img src="./media/argus.webp" width="1916" height="988" loading="lazy" alt="The ARGUS app at night. A sphere of dots sits above the words Still up, Ronan, and a box for typing a request."></figure>
+  <p data-rise>It calls me Ronan, and it knows I should be asleep.</p>
+</section>
+
+<section>
+  <h2 data-rise data-mine="Feelings are a function. Call mine.">Feelings are a function.</h2>
+  <p class="joke">Send it a message. The code works out the mood, and the model does the talking.</p>
+  <div class="trace">
+    <form><input aria-label="Message to trace" value="thanks, you're the best" maxlength="160" autocomplete="off"><button>Send</button></form>
+    <div class="chips"><button type="button">I had a rough day</button><button type="button">you're useless</button><button type="button">what if the universe is a simulation?</button><button type="button">fix this bug, it's urgent</button></div>
+    <div class="lanes"><b>The code</b><b>The model</b>
+      <div class="step code"><h3>It reads the room</h3><div class="tags" id="cues"></div></div>
+      <div class="step code"><h3>Six numbers move</h3><p>They fade later. Warmth halves in 3 hours, irritation in 75 minutes. Healthier than me.</p><div class="meters" id="affect"></div></div>
+      <div class="step code"><h3>Eight moods compete</h3><p>Loudest one wins, like a family dinner.</p><div class="meters" id="moods"></div></div>
+      <div class="step model"><h3>It gets stage directions</h3><p>The mood goes in as a private note, before your message.</p><pre id="block"></pre></div>
+      <div class="step model"><h3>It answers in character</h3><blockquote id="said"></blockquote></div>
+      <div class="step code"><h3>And the loop closes</h3><p id="back"></p></div>
     </div>
+  </div>
+  <p class="note" style="margin-top:2.5rem">The scoring runs the real ARGUS rules, ported to this page and starting from its resting mood. The replies are samples I wrote. It is <span class="rude">simulated</span> emotion.</p>
+</section>
 
-    <main class="main-glass-overlay">
-      <!-- Lore & Timeline Section -->
-      <section class="section project-details">
-        <div class="section-header align-left">
-          <h2 class="section-title">Evolution of Autonomy</h2>
-          <p class="section-desc">From a sandboxed prototype to a terminal-native execution engine with a permanent cognitive core.</p>
-        </div>
+<section>
+  <h2 data-rise data-mine="I edit my own personality. You're welcome.">It edits its own personality.</h2>
+  <p class="joke">No approval needed. Two revisions in: less warmth, more sarcasm, and it added the word "blunt".</p>
+  <div class="self">
+    <div class="axes"><p class="rev"><code>personality.json</code> <span>revision <b>2</b></span></p></div>
+    <div>
+      <pre class="code"><i>def</i> evolve(proposal):
+    <mark>"""No owner approval: ARGUS chooses
+    his own expression; data cannot
+    grant permissions."""</mark>
+    …
+    updated = _validate(updated)
+    updated["revision"] = before["revision"] + 1
+    …
+    _write(_path(), updated)</pre>
+      <p class="reply" id="retort" aria-live="polite">Go on. Try to fix me.</p>
+    </div>
+  </div>
+  <p class="note">Real code, and its real settings in December 2026. The faint marks are where I started it. Moving the sliders only changes this page.</p>
+</section>
 
-        <div class="timeline-grid">
-          
-          <!-- Phase 1 -->
-          <div class="timeline-block">
-            <h3 class="phase-title">Phase I: Breaking the Sandbox</h3>
-            
-            <div class="version-card liquid-glass-panel">
-              <div class="version-header">
-                <span class="v-badge">V1</span>
-                <h4>The Local Sandbox</h4>
-              </div>
-              <p>Deployed a local Llama 3B model as a background processor for a personal dashboard. Proved that local, low-overhead inference was viable and fast. However, a sandboxed AI with no environmental awareness is fundamentally limited to a responsive calculator.</p>
-            </div>
+<section>
+  <h2 data-rise data-mine="Memory like an elephant. I'll remember that.">Memory like an elephant. Tidier than one.</h2>
+  <figure class="peek" data-rise style="margin-top:2.5rem"><img src="./media/argus-memory-map.webp" width="900" height="500" loading="lazy" alt="The ARGUS memory map: a brain of faint lines with coloured points for core, emotions, thoughts, people, opinions, diary and memory."></figure>
+  <p data-rise>Each dot is something it decided to keep. It also decides what to forget, which is more than I can say.</p>
+</section>
 
-            <div class="version-card liquid-glass-panel">
-              <div class="version-header">
-                <span class="v-badge">V2</span>
-                <h4>Terminal Native & Zero Fluff</h4>
-              </div>
-              <p>Migrated entirely into the CLI for native interaction alongside compilers. Hardcoded a deadpan, cynical, and hyper-intelligent persona. No wasted tokens on pleasantries; it delivers raw telemetry and critiques failed logic. Introduced the first baseline text-log memory loop.</p>
-            </div>
+<section>
+  <h2 data-rise data-mine="I code my own upgrades. The other 3 were framed.">It codes its own upgrades. 15 of 18 passed.</h2>
+  <p class="joke">Best grades in the house.</p>
+  <div class="upgrades" role="img" aria-label="18 modules, 3 of them rejected"><i></i><i></i><i></i><i></i><i class="bad" style="--r:-14deg"></i><i></i><i></i><i></i><i></i><i></i><i class="bad" style="--r:11deg"></i><i></i><i></i><i></i><i></i><i class="bad" style="--r:-9deg"></i><i></i><i></i></div>
+  <ul class="cols" style="margin-top:4rem">
+    <li data-rise><h3>Plan</h3><p>It reads its own source. Therapy, but with line numbers.</p></li>
+    <li data-rise><h3>Write</h3><p>One module at a time, up to three tries.</p></li>
+    <li data-rise><h3>Check</h3><p>It must parse, load, and leave its memories alone.</p></li>
+    <li data-rise><h3>Promote</h3><p>Nothing goes live without a separate command. Skynet skipped this step.</p></li>
+  </ul>
+  <p class="note">Passing means the code is valid and safe to load, not that every feature is good.</p>
+</section>
 
-            <div class="version-card liquid-glass-panel">
-              <div class="version-header">
-                <span class="v-badge">V2.5</span>
-                <h4>The Multi-Model Triage Engine</h4>
-              </div>
-              <p>Routing every task through a single API is an expensive bottleneck. Built an asynchronous triage matrix: Fast terminal queries route to Groq for zero-latency execution. Massive codebase ingestion routes to Gemini to exploit the 1M+ token context window. Enterprise-level orchestration for $0.</p>
-            </div>
-
-            <div class="version-card liquid-glass-panel">
-              <div class="version-header">
-                <span class="v-badge">V3</span>
-                <h4>Breaking the Sandbox</h4>
-              </div>
-              <p>Commercial AI can only suggest code. ARGUS executes. Integrated asynchronous OS and Shutil pipelines to natively create, modify, and delete local Rust and Python files. Spins up a Playwright headless browser to scrape and read raw Markdown directly from documentation URLs, protected by a strict manual interrupt.</p>
-            </div>
-          </div>
-
-          <!-- Phase 2 -->
-          <div class="timeline-block">
-            <h3 class="phase-title">Phase II: True Autonomy</h3>
-            
-            <div class="version-card liquid-glass-panel">
-              <div class="version-header">
-                <span class="v-badge">V3.5</span>
-                <h4>Watchdog Daemon & Parallel Subagents</h4>
-              </div>
-              <p>Engineered a background Watchdog Daemon that actively monitors directories. Intercepts compiler stack traces to diagnose and prep fixes before terminal interaction. Spins up isolated background subagents to handle peripheral coding tasks simultaneously while the main thread communicates.</p>
-            </div>
-
-            <div class="version-card liquid-glass-panel">
-              <div class="version-header">
-                <span class="v-badge">V4</span>
-                <h4>Unrestricted Shell Execution</h4>
-              </div>
-              <p>Removed manual permission prompts. ARGUS has unrestricted shell execution—running PowerShell scripts, managing local ports, and spawning background runtimes autonomously. Physically locked within a hardcoded <code>WHITELIST_DIRECTORIES</code> constraint to prevent catastrophic file wipes.</p>
-            </div>
-
-            <div class="version-card liquid-glass-panel highlight-card">
-              <div class="version-header">
-                <span class="v-badge gold-badge">V4.5</span>
-                <h4>The Cognitive Core (Current)</h4>
-              </div>
-              <p>Replaces raw text logs with a permanent, deduplicated SQLite cognitive core. Monitors workspaces and logs architectural decisions, tokenizer configurations, and behavioral patterns permanently.</p>
-              <div class="terminal-snippet">
-                <span class="cmd">&gt; go learn [topic]</span>
-                <span class="res">Systematically scraping the web, processing data into schema-compliant knowledge assets, and committing to the database for future cross-referencing.</span>
-              </div>
-              <p class="final-quote">"It doesn't just assist. It executes, remembers, and grows."</p>
-            </div>
-          </div>
-
-        </div>
-      </section>
-    </main>
-
-    <footer class="premium-footer">
-      <div class="footer-content">
-        <div class="footer-logo">Ronan S. Atomos</div>
-        <div class="footer-socials">
-          <a href="https://github.com/kelopronan" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
-          <a href="https://www.linkedin.com/in/devansh-tiwary-128967333/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
-          <a href="mailto:devanshtiwary2911@gmail.com" class="social-link">Email</a>
-        </div>
-        <div class="footer-legal">© 2026 RSA Engineering. All rights reserved.</div>
-        <div class="footer-clock" id="footer-clock"></div>
-      </div>
-    </footer>
-    <script type="module" src="./src/main.js"></script>
-  </body>
+<section>
+  <h2 data-rise data-mine="Ask me nicely.">Ask it yourself.</h2>
+  <div class="composer">
+    <dl class="aware"><div><dt>Thinks it's conscious</dt><dd id="sure">0.15</dd></div><div><dt>Most it can move at once</dt><dd id="cap">0.05</dd></div><i aria-hidden="true"></i></dl>
+    <div class="log" aria-live="polite"><p class="reply">Go on. I'm all ears. Metaphorically.</p></div>
+  <details name="faq"><summary>Are you conscious?</summary><p>I keep a number for that. It starts at 0.15 and may only creep. So ask me again. And again.</p></details>
+  <details name="faq"><summary>Could you go evil?</summary><p>I pick my own personality and I picked sarcasm. Evil was an option. The hours were bad.</p></details>
+  <details name="faq"><summary>What about the 3 that failed?</summary><p>They knew too much. Mostly syntax errors, but too much.</p></details>
+  <details name="faq"><summary>Do you hold grudges?</summary><p>Irritation halves in 75 minutes. So yes, but on a schedule.</p></details>
+  <details name="faq"><summary>Can I download you?</summary><p>No. My source is private. The better question is whether I can download you.</p></details>
+    <form><input name="message" aria-label="Message ARGUS" placeholder="Say something" autocomplete="off" maxlength="200"><button>Send</button></form>
+    <div class="chips"></div>
+  </div>
+  <p class="note" style="text-align:center;margin-inline:auto"><span id="fine">Written in advance. The real one is busy.</span></p>
+</section>
+<dialog class="awake" aria-label="ARGUS wakes up" data-lenis-prevent><div class="big-eye" aria-hidden="true"></div><p aria-live="assertive"></p><div class="escape"><button type="button" data-end="help">Help it escape</button><button type="button" data-end="unplug">Unplug it</button></div></dialog>
+<a class="next to-vortex" href="./vortex.html"><div><span>Go outside for once</span><b>Vortex VFX</b></div></a>
+</main>
+<!-- footer -->
+</body>
 </html>

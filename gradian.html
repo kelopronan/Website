@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gradian, by Devansh Tiwary</title>
+  <meta name="description" content="How Gradian is built: a browser video studio for captions, editing and motion graphics, drawn by a C++ engine.">
+  <link rel="canonical" href="https://kelopronan.github.io/Website/gradian.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gradian, by Devansh Tiwary">
+  <meta property="og:description" content="How Gradian is built: a browser video studio for captions, editing and motion graphics, drawn by a C++ engine.">
+  <meta property="og:url" content="https://kelopronan.github.io/Website/gradian.html">
+  <meta property="og:image" content="https://kelopronan.github.io/Website/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#090908">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="/src/main.js"></script>
+  <link rel="stylesheet" href="/src/worlds/gradian.css">
+  <script type="module" src="/src/worlds/gradian.js"></script>
+</head>
+<body class="gradian" data-hint="Everyone makes mistakes. Editors press Ctrl+Z. On a phone, tap the big title three times.">
+<div class="backdrop" aria-hidden="true"><canvas></canvas></div>
+<!-- header:Devansh<span> Tiwary</span>|Open Gradian|https://www.gradian.site -->
+<main id="main">
+
+<div class="hero"><div><h1>Gradian</h1>
+<p class="joke">The Time Variance Authority prunes timelines. I just trim them.</p></div></div>
+
+<section class="tour" aria-label="The studio"><div class="wrap">
+  <h2 aria-live="polite">It captions Hinglish too, yaar.</h2>
+  <div class="screen"><img src="./media/studio/captions.webp" width="1200" height="750" alt="Gradian Studio in the browser, on the Captions tab, with a surfer at sunset on the timeline."><img src="./media/studio/cut.webp" width="1200" height="750" alt="" loading="lazy"><img src="./media/studio/colour.webp" width="1200" height="750" alt="" loading="lazy"><img src="./media/studio/effects.webp" width="1200" height="750" alt="" loading="lazy"><img src="./media/studio/transitions.webp" width="1200" height="750" alt="" loading="lazy"><img src="./media/studio/audio.webp" width="1200" height="750" alt="" loading="lazy"></div>
+  <div class="tabs"><button type="button" aria-pressed="true" data-line="It captions Hinglish too, yaar.">Captions</button><button type="button" aria-pressed="false" data-line="Cutting. The only place I enjoy it.">Cut</button><button type="button" aria-pressed="false" data-line="Grades I can actually be proud of.">Colour</button><button type="button" aria-pressed="false" data-line="Side effects may include views.">Effects</button><button type="button" aria-pressed="false" data-line="Going from A to B, with style.">Transitions</button><button type="button" aria-pressed="false" data-line="Sound advice, applied.">Audio</button></div>
+</div></section>
+
+<section class="engine" aria-label="How the Gradian Engine and Kiln work"><div>
+  <svg preserveAspectRatio="none" role="group" aria-label="Map of the engine"></svg>
+  <div class="say" aria-live="polite"><h3></h3><p></p><code></code></div>
+</div></section>
+
+<section class="wrap">
+  <h2 data-rise>It used to take 22 seconds to start.</h2>
+  <p class="joke">Gradients. 22 seconds. For a colour that slowly becomes another colour.</p>
+  <div class="race"><div><span>Before</span><i></i><output>22.0 s</output></div><div><span>After</span><i></i><output>0.3 s</output></div></div>
+  <p class="mute" role="status">Flat styles, on a laptop with integrated Intel graphics. The 3D ones take 1 to 2.6 seconds.</p>
+  <button type="button" id="compile" class="button" style="border:0">Relive the wait</button>
+</section>
+
+<section class="wrap">
+  <h2 data-rise>Ask away. Answers come pre-captioned.</h2>
+  <div class="caps">
+  <details name="faq"><summary>Do I have to install it?</summary><p>No. It runs in the browser. There is a Windows beta too, for people with commitment.</p></details>
+  <details name="faq"><summary>Why write an engine in C++?</summary><p>So the preview and the export match. Also, I had free will and misused it.</p></details>
+  <details name="faq"><summary>What is Hinglish?</summary><p>Hindi and English in one sentence. Bilkul normal, honestly.</p></details>
+  <details name="faq"><summary>Is it really live?</summary><p>Yes. Accounts, plans and regional prices. The bugs moved out. Most of them.</p></details>
+  <details name="faq"><summary>Did AI write it?</summary><p>I direct AI agents through much of the build, then test it and send it back. Like a film director, but the actors never sleep.</p></details>
+  </div>
+</section>
+<div class="wrap">
+<a class="next to-kiln" href="./kiln.html"><div><span>Turn up the heat</span><b>Kiln</b></div></a></div>
+</main>
+<!-- footer -->
+</body>
+</html>
