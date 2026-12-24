@@ -1,5 +1,5 @@
 // The header on the shooter page: map contours, and blue pixels that gather behind the tab you point at.
-import { loop, moving, say } from '../lib.js';
+import { loop, moving } from '../lib.js';
 import { TABS, next } from './insults.js';
 
 const $ = (q) => document.querySelector(q);
@@ -17,7 +17,8 @@ function drawContours() {
 }
 new ResizeObserver(drawContours).observe(contours);
 
-const nav = $('.cs nav'), bits = $('.bits'), ctx = bits.getContext('2d'), now = nav.querySelector('.now'), CELL = 8;
+const nav = $('.cs nav'), bits = $('.bits'), ctx = bits.getContext('2d'), CELL = 8;
+let now = nav.querySelector('.now');
 let cells = [], cols = 0, rows = 0, aim = now, centre = 0, wide = 60, tick = 0;
 const fit = () => {
   bits.width = bits.clientWidth; bits.height = bits.clientHeight;
@@ -27,6 +28,8 @@ const fit = () => {
 };
 fit();
 new ResizeObserver(() => { fit(); redraw?.(); }).observe(bits);
+/** The lobby calls this when the tab changes. */
+export const goTo = (tab) => { now = nav.querySelector(`[data-tab=${tab}]`) ?? nav.querySelector('[data-tab=play]'); aim = now; for (const a of nav.querySelectorAll('a')) { a.classList.toggle('now', a.dataset.tab === tab || (tab === 'home' && a === now)); a.toggleAttribute('aria-current', a.dataset.tab === tab); } if (!moving()) redraw(); };
 nav.addEventListener('pointerover', (e) => { aim = e.target.closest('a') ?? now; });
 nav.addEventListener('pointerleave', () => { aim = now; });
 nav.addEventListener('focusin', (e) => { aim = e.target; });
@@ -53,14 +56,14 @@ const redraw = loop(bits, (t, dt) => {
 // Point at anything up here and it has an opinion about you.
 const mock = $('.mock');
 let shown = null, timer;
-const insult = (key, el) => {
+export const insult = (key, el) => {
   clearTimeout(timer);
   mock.textContent = next(TABS[key]);
   mock.dataset.on = '';
   shown = el;
   if (moving()) mock.animate([{ opacity: 0, translate: '0 -.5rem' }, { opacity: 1, translate: '0 0' }], { duration: 160, easing: 'ease-out' });
 };
-const hush = (ms) => { clearTimeout(timer); timer = setTimeout(() => { delete mock.dataset.on; shown = null; }, ms); };
+export const hush = (ms) => { clearTimeout(timer); timer = setTimeout(() => { delete mock.dataset.on; shown = null; }, ms); };
 const bar = $('.cs'), sound = $('#fx-sound'), icon = $('#nav-sound');
 const keyOf = (el) => (el === icon ? (sound.checked ? 'unmute' : 'mute') : el.dataset.say);
 const mouth = (e) => { const el = e.target.closest?.('[data-say]'); if (!el || el === shown) return; insult(keyOf(el), el); };
@@ -74,5 +77,3 @@ const match = () => icon.setAttribute('aria-pressed', sound.checked);
 icon.addEventListener('click', () => { sound.checked = !sound.checked; match(); insult(sound.checked ? 'unmute' : 'mute', icon); hush(3500); });
 sound.addEventListener('change', match);
 match();
-$('#nav-tune').addEventListener('click', (e) => { const tune = $('.tune'); $('.view').scrollIntoView({ block: 'center', behavior: moving() ? 'smooth' : 'instant' }); tune.classList.remove('look'); void tune.offsetWidth; tune.classList.add('look'); $('#sens').focus({ preventScroll: true }); insult('tune', e.currentTarget); hush(3500); });
-for (const id of ['ranked', 'friends']) $(`#${id}`).addEventListener('click', () => say(next(TABS[id])));

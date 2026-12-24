@@ -1,6 +1,8 @@
 // aim_devansh: a small aim map. Real mouse look, a spray pattern, and bots that peek from cover.
-import { ACESFilmicToneMapping, BoxGeometry, CanvasTexture, CapsuleGeometry, CircleGeometry, Color, CylinderGeometry, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PointLight, Raycaster, RepeatWrapping, Scene, SphereGeometry, SRGBColorSpace, Vector2, Vector3, WebGLRenderer } from 'three';
+import { ACESFilmicToneMapping, BoxGeometry, CanvasTexture, CapsuleGeometry, CircleGeometry, Color, CylinderGeometry, DirectionalLight, EquirectangularReflectionMapping, Fog, Group, HemisphereLight, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PCFShadowMap, PMREMGenerator, PerspectiveCamera, PlaneGeometry, PointLight, Raycaster, RepeatWrapping, SRGBColorSpace, Scene, SphereGeometry, TextureLoader, Vector2, Vector3, WebGLRenderer } from 'three';
 import { clamp, loop, mix, moving } from '../lib.js';
+import { dress, fabric, unpack } from './bodies.js';
+import { buildRifle, skin as paintOf } from './rifle.js';
 
 const R = Math.random, EYE = 1.64;
 const SPRAY = [[0, 0], [0.1, 1], [-0.1, 1.5], [0.1, 1.9], [-0.5, 2], [-0.8, 1.7], [-0.6, 1.2], [0.6, 0.9], [1.4, 0.5], [1.5, 0.3], [0.9, 0.5], [-0.6, 0.3], [-1.5, 0.2], [-1.6, 0.1], [-0.8, 0.3], [0.7, 0.2]];
@@ -14,39 +16,44 @@ function texture(size, paint, rx, ry) {
   return t;
 }
 const speckle = (g, s, n, a) => { for (let i = 0; i < n; i++) { g.fillStyle = R() < 0.5 ? `rgba(60,38,14,${R() * a})` : `rgba(255,240,205,${R() * a})`; const r = R() ** 3 * 9 + 1; g.fillRect(R() * s, R() * s, r, r * (0.4 + R())); } };
-const plaster = (rx, ry) => texture(512, (g, s) => {
-  g.fillStyle = '#c9a570'; g.fillRect(0, 0, s, s); speckle(g, s, 2600, 0.12);
-  for (let i = 0; i < 5; i++) { const x = R() * s, y = R() * s; for (let k = 0; k < 12; k++) { g.fillStyle = `rgba(120,78,42,${0.12 + R() * 0.2})`; g.fillRect(x + (k % 4) * 27 + (Math.floor(k / 4) % 2) * 13, y + Math.floor(k / 4) * 13, 25, 11); } }
-}, rx, ry);
-const ground = texture(512, (g, s) => { g.fillStyle = '#b9935d'; g.fillRect(0, 0, s, s); speckle(g, s, 5200, 0.14); g.strokeStyle = '#7d5c3240'; g.lineWidth = 3; for (let i = 0; i <= 4; i++) { g.strokeRect(0, i * 128, s, 0); for (let k = 0; k < 5; k++) g.strokeRect(k * 128 + (i % 2) * 64, i * 128, 0, 128); } }, 8, 8);
 const wood = texture(256, (g, s) => {
   g.fillStyle = '#8f6334'; g.fillRect(0, 0, s, s);
   for (let i = 0; i < 6; i++) { g.fillStyle = `rgba(40,22,6,${0.05 + R() * 0.2})`; g.fillRect(0, i * 43, s, 41); for (let k = 0; k < 16; k++) { g.fillStyle = `rgba(30,16,4,${R() * 0.22})`; g.fillRect(0, i * 43 + R() * 41, s, 1.4); } g.fillStyle = '#22120480'; g.fillRect(0, i * 43 + 41, s, 3); }
   g.strokeStyle = '#6b4720'; g.lineWidth = 34; g.strokeRect(0, 0, s, s); g.beginPath(); g.moveTo(0, 0); g.lineTo(s, s); g.stroke();
   g.strokeStyle = '#2a170680'; g.lineWidth = 2; g.strokeRect(17, 17, s - 34, s - 34);
 }, 1, 1);
-const sign = (words) => texture(512, (g, s) => { g.fillStyle = '#c9a570'; g.fillRect(0, 0, s, s); speckle(g, s, 900, 0.1); g.fillStyle = '#8c2f1bd0'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 330px "Barlow Condensed", Impact, sans-serif'; g.fillText(words, s / 2, s / 2 + 12); speckle(g, s, 500, 0.35); }, 1, 1);
+const sign = (words) => texture(512, (g, s) => { g.fillStyle = '#8c2f1bd0'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 330px "Barlow Condensed", Impact, sans-serif'; g.fillText(words, s / 2, s / 2 + 12); g.globalCompositeOperation = 'destination-out'; speckle(g, s, 1500, 0.9); }, 1, 1);
 
-export function buildRange(canvas, on) {
+export async function buildRange(canvas, on) {
+  const CAST = ['shades', 'waver', 'bored'], wardrobe = await Promise.all([...CAST, 'arms'].map(unpack));
   const renderer = new WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.type = PCFShadowMap;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
   const scene = new Scene(), camera = new PerspectiveCamera(60, 1, 0.03, 120);
-  scene.background = new Color('#8fc3e6');
-  scene.fog = new Fog('#d8d3bd', 26, 75);
-  scene.add(new HemisphereLight('#cfe6ff', '#a87f48', 1.5), camera);
+  scene.background = texture(1024, (g, s) => {
+    const f = g.createLinearGradient(0, 0, 0, s); for (const [t, c] of [[0, '#2f6fb5'], [0.3, '#5e9fd4'], [0.44, '#a9cfe2'], [0.5, '#efe3c4'], [1, '#d9b67c']]) f.addColorStop(t, c); g.fillStyle = f; g.fillRect(0, 0, s, s);
+    for (let i = 0; i < 26; i++) { const x = R() * s, y = s * (0.24 + R() * 0.2), w = 40 + R() * 130; for (let k = 0; k < 26; k++) { const a = x + (R() - 0.5) * w * 2, b = y + (R() - 0.5) * w * 0.22, r = 8 + R() * w * 0.24; for (const o of [-s, 0, s]) { const c = g.createRadialGradient(a + o, b, 0, a + o, b, r); c.addColorStop(0, '#ffffff2e'); c.addColorStop(1, '#ffffff00'); g.fillStyle = c; g.fillRect(a + o - r, b - r, r * 2, r * 2); } } }
+  }, 1, 1);
+  scene.background.mapping = EquirectangularReflectionMapping;
+  scene.fog = new Fog('#dccda6', 22, 80);
+  { const p = new PMREMGenerator(renderer); scene.environment = p.fromEquirectangular(scene.background).texture; scene.environmentIntensity = 0.45; p.dispose(); }
+  scene.add(new HemisphereLight('#cfe6ff', '#a87f48', 0.95), camera);
   const sun = new DirectionalLight('#fff0cf', 3.6);
   sun.position.set(-11, 17, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
   Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, far: 50 });
   scene.add(sun);
 
   const solid = [], mat = (o) => new MeshStandardMaterial({ roughness: 0.92, ...o });
-  const box = (w, h, d, x, y, z, material, ry = 0) => { const m = new Mesh(new BoxGeometry(w, h, d), material); m.position.set(x, y + h / 2, z); m.rotation.y = ry; m.castShadow = m.receiveShadow = true; scene.add(m); solid.push(m); return m; };
-  const floor = new Mesh(new PlaneGeometry(60, 60), mat({ map: ground })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor); solid.push(floor);
-  const wall = mat({ map: plaster(2, 1) }), trim = mat({ color: '#a9824d' }), crate = mat({ map: wood, roughness: 0.8 }), dark = mat({ color: '#39404a', roughness: 0.6 }), green = mat({ color: '#4d5b3f', roughness: 0.7 });
+  const box = (w, h, d, x, y, z, material, ry = 0) => { const m = new Mesh(new BoxGeometry(w, h, d), material), uv = m.geometry.attributes.uv; if (material === wall) for (let i = 0; i < 24; i++) { const f = i >> 2; uv.setXY(i, (uv.getX(i) * (f < 2 ? d : w)) / 3.2, (uv.getY(i) * (f === 2 || f === 3 ? d : h)) / 3.2); } m.position.set(x, y + h / 2, z); m.rotation.y = ry; m.castShadow = m.receiveShadow = true; scene.add(m); solid.push(m); return m; };
+  const floor = new Mesh(new PlaneGeometry(60, 60), mat({})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor); solid.push(floor);
+  const load = async (file, srgb) => { const t = await new TextureLoader().loadAsync(`${import.meta.env.BASE_URL}media/lobby/${file}.webp`); t.wrapS = t.wrapT = RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = SRGBColorSpace; return t; };
+  const [slab, slabN, brick, brickN] = await Promise.all([load('paving', 1), load('paving-n'), load('wall', 1), load('wall-n')]);
+  for (const t of [slab, slabN]) t.repeat.set(17, 17);
+  Object.assign(floor.material, { map: slab, normalMap: slabN, color: new Color('#ffecd0') }); floor.material.needsUpdate = true;
+  const wall = mat({ map: brick, normalMap: brickN, color: '#ffe7c8' }), trim = mat({ color: '#a9824d' }), crate = mat({ map: wood, roughness: 0.8 }), dark = mat({ color: '#39404a', roughness: 0.6 }), green = mat({ color: '#4d5b3f', roughness: 0.7 });
   // Back wall with two doorways and a window
   box(5, 6, 1, -9.5, 0, -14, wall); box(6, 6, 1, 0, 0, -14, wall); box(5, 6, 1, 9.5, 0, -14, wall); box(4, 2.6, 1, -5, 3.4, -14, wall); box(4, 2.6, 1, 5, 3.4, -14, wall);
   box(28, 6, 1, 0, 0, -20, wall);
@@ -59,9 +66,9 @@ export function buildRange(canvas, on) {
   // Cover
   box(1.5, 1.5, 1.5, -2.6, 0, -5, crate, 0.1); box(1.5, 1.5, 1.5, -4.2, 0, -5.2, crate, -0.05); box(1.2, 1.2, 1.2, -3.5, 1.5, -5.1, crate, 0.35);
   box(1.9, 1.9, 1.9, 7.4, 0, -4.5, crate, 0.12); box(1.3, 1.3, 1.3, 3.3, 0, -8.5, crate, 0.3); box(1.3, 1.3, 1.3, 1.9, 0, -8.8, crate);
-  box(3.4, 1.05, 0.7, -8, 0, -2.5, green); box(4.6, 1.05, 0.5, 0, 0, 4.6, trim);
+  box(3.4, 1.05, 0.7, -8, 0, -2.5, green); box(4.6, 1.0, 0.5, 0, 0, 4.6, wall); box(4.8, 0.08, 0.62, 0, 1.0, 4.6, trim);
   for (const [x, z] of [[9.6, 0.6], [9.9, -0.4], [-10.3, -8]]) { const b = new Mesh(new CylinderGeometry(0.42, 0.42, 1.15, 24), dark); b.position.set(x, 0.575, z); b.castShadow = b.receiveShadow = true; scene.add(b); solid.push(b); }
-  for (const [words, x, z, ry] of [['A', 0, -13.48, 0], ['B', 11.48, -5, -Math.PI / 2]]) { const s = new Mesh(new PlaneGeometry(2.6, 2.6), mat({ map: sign(words) })); s.position.set(x, 3.1, z); s.rotation.y = ry; s.receiveShadow = true; scene.add(s); }
+  for (const [words, x, z, ry] of [['A', 0, -13.48, 0], ['B', 11.48, -5, -Math.PI / 2]]) { const s = new Mesh(new PlaneGeometry(2.6, 2.6), mat({ map: sign(words), transparent: true })); s.position.set(x, 3.1, z); s.rotation.y = ry; s.receiveShadow = true; scene.add(s); }
 
   // The duck. Every programmer has one.
   const duck = new Group(), yellow = mat({ color: '#ffd21f', roughness: 0.35 });
@@ -72,21 +79,18 @@ export function buildRange(canvas, on) {
   duck.position.set(7.4, 1.9, -4.5); duck.rotation.y = -1.9; scene.add(duck);
 
   // Bots
-  const skin = mat({ color: '#c98f62', roughness: 0.7 }), cloth = mat({ color: '#5d6a48' }), vest = mat({ color: '#2c3138', roughness: 0.75 }), helmet = mat({ color: '#ff9d2e', roughness: 0.5 }), boot = mat({ color: '#231d17' });
   const SPOTS = [[-7.9, -14.9, 1.8, 0], [-2.1, -14.9, -1.8, 0], [2.1, -14.9, 1.8, 0], [7.9, -14.9, -1.8, 0], [-4.4, -6.3, -1.7, 0], [-2.6, -6.3, 1.7, 0], [2.6, -10, 0, 1], [7.4, -6.2, 1.8, 0], [7.4, -6.2, -1.8, 0], [-8.6, -3.4, 0, 1], [-7.4, -3.5, 0, 1]];
-  const makeBot = () => {
-    const g = new Group(), tilt = new Group(); g.add(tilt);
-    const add = (geo, m, x, y, z, part, rx = 0, rz = 0) => { const b = new Mesh(geo, m); b.position.set(x, y, z); b.rotation.set(rx, 0, rz); b.castShadow = true; b.userData.part = part; tilt.add(b); return b; };
-    for (const s of [-1, 1]) { add(new CapsuleGeometry(0.095, 0.62, 4, 12), cloth, s * 0.13, 0.46, 0, 'body', 0, s * 0.05); add(new BoxGeometry(0.17, 0.12, 0.31), boot, s * 0.15, 0.06, 0.05, 'body'); }
-    add(new CapsuleGeometry(0.2, 0.36, 6, 16), cloth, 0, 1.08, 0, 'body'); add(new BoxGeometry(0.46, 0.46, 0.34), vest, 0, 1.14, 0, 'body');
-    for (const s of [-1, 0, 1]) add(new BoxGeometry(0.11, 0.15, 0.06), boot, s * 0.14, 1.02, 0.19, 'body');
-    add(new CapsuleGeometry(0.068, 0.36, 4, 10), cloth, -0.27, 1.17, 0.16, 'body', -1, -0.35); add(new CapsuleGeometry(0.068, 0.36, 4, 10), cloth, 0.24, 1.15, 0.18, 'body', -1.1, 0.5);
-    add(new BoxGeometry(0.07, 0.11, 0.72), boot, 0, 1.24, 0.42, 'body'); add(new CylinderGeometry(0.075, 0.085, 0.12, 12), skin, 0, 1.44, 0, 'head');
-    add(new SphereGeometry(0.135, 20, 16), skin, 0, 1.59, 0.01, 'head'); add(new SphereGeometry(0.158, 20, 12, 0, 7, 0, 1.75), helmet, 0, 1.62, -0.01, 'head'); add(new BoxGeometry(0.22, 0.06, 0.06), boot, 0, 1.6, 0.115, 'head');
+  const ghost = new MeshBasicMaterial();
+  const makeBot = (name, i) => {
+    const g = new Group(), tilt = new Group(), { body, live } = dress(name, wardrobe[i]); g.add(tilt); tilt.add(body);
+    // What you see is sculpted. What you hit is a few plain shapes that are never drawn.
+    const targets = [], add = (geo, x, y, z, part) => { const b = new Mesh(geo, ghost); b.position.set(x, y, z); b.visible = false; b.userData.part = part; tilt.add(b); targets.push(b); };
+    for (const s of [-1, 1]) { add(new CapsuleGeometry(0.095, 0.72, 4, 10), s * 0.15, 0.5, 0.02, 'body'); add(new CapsuleGeometry(0.075, 0.34, 4, 10), s * 0.27, 1.28, 0.05, 'body'); }
+    add(new BoxGeometry(0.42, 0.62, 0.34), 0, 1.22, 0.03, 'body'); add(new SphereGeometry(0.125, 16, 12), wardrobe[i].neck[0], 1.69, 0.03, 'head');
     g.visible = false; scene.add(g);
-    return { g, tilt, state: 'off', t: 0 };
+    return { g, tilt, live, targets, state: 'off', t: 0 };
   };
-  const bots = [makeBot(), makeBot(), makeBot()];
+  const bots = CAST.map(makeBot);
   const orbs = Array.from({ length: 4 }, () => { const m = new Mesh(new SphereGeometry(0.27, 32, 24), new MeshStandardMaterial({ color: '#ff8a1c', emissive: '#ff6a00', emissiveIntensity: 0.55, roughness: 0.35 })); m.castShadow = true; m.visible = false; scene.add(m); return m; });
 
   // Effects: chips, holes and tracers
@@ -98,20 +102,16 @@ export function buildRange(canvas, on) {
   const holes = Array.from({ length: 48 }, () => { const m = new Mesh(new CircleGeometry(0.035, 10), new MeshBasicMaterial({ color: '#24180c', polygonOffset: true, polygonOffsetFactor: -4 })); m.visible = false; scene.add(m); return m; });
   let nextHole = 0;
 
-  // The rifle, built from plain parts
-  const gun = new Group(), steel = mat({ color: '#3d444d', roughness: 0.38, metalness: 0.15 }), stock = mat({ color: '#a2612b', roughness: 0.55 }), glove = mat({ color: '#30343a' }), sleeve = mat({ color: '#ff9d2e' });
-  const part = (geo, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const b = new Mesh(geo, m); b.position.set(x, y, z); b.rotation.set(rx, ry, rz); gun.add(b); return b; };
-  part(new BoxGeometry(0.05, 0.075, 0.34), steel, 0, 0, -0.05); part(new BoxGeometry(0.044, 0.03, 0.3), steel, 0, 0.05, -0.06);
-  part(new BoxGeometry(0.056, 0.06, 0.2), stock, 0, -0.005, -0.32); part(new BoxGeometry(0.046, 0.03, 0.18), stock, 0, 0.042, -0.32);
-  part(new CylinderGeometry(0.011, 0.011, 0.36, 12), steel, 0, 0.008, -0.56, Math.PI / 2); part(new CylinderGeometry(0.017, 0.017, 0.07, 12), steel, 0, 0.008, -0.74, Math.PI / 2);
-  part(new BoxGeometry(0.008, 0.055, 0.012), steel, 0, 0.05, -0.68); part(new BoxGeometry(0.03, 0.018, 0.02), steel, 0, 0.074, -0.17);
-  const mag = new Group(); gun.add(mag); for (let i = 0; i < 4; i++) { const m = new Mesh(new BoxGeometry(0.036, 0.055, 0.07), steel); m.position.set(0, -0.06 - i * 0.045, -0.12 - i * i * 0.007); m.rotation.x = 0.12 + i * 0.12; mag.add(m); }
-  part(new BoxGeometry(0.042, 0.11, 0.05), stock, 0, -0.08, 0.06, -0.35); part(new BoxGeometry(0.045, 0.09, 0.26), stock, 0, -0.03, 0.24, 0.12);
-  part(new SphereGeometry(0.05, 16, 12), glove, 0.005, -0.075, 0.07); part(new SphereGeometry(0.05, 16, 12), glove, -0.022, -0.042, -0.31).scale.set(0.85, 0.8, 1.5);
-  part(new CapsuleGeometry(0.045, 0.32, 4, 12), sleeve, 0.06, -0.2, 0.24, 0.9, 0, 0.3); part(new CapsuleGeometry(0.045, 0.36, 4, 12), sleeve, -0.12, -0.2, -0.2, 0.8, 0, -0.7);
+  // The rifle you equipped in the lobby, held in sculpted gloves
+  const gun = new Group(), held = new Group(), rifle = buildRifle(paintOf(on.skin())), hands = { uHead: { value: { x: 0, y: 0, z: 0, w: 1 } }, uNeck: { value: new Vector3() }, uBreath: { value: 0 } };
+  held.rotation.y = Math.PI / 2; held.position.set(0, -0.06, -0.04); held.add(rifle); gun.add(held);
+  gun.scale.setScalar(0.86);
+  hands.uHead.value = bots[0].live.uHead.value.clone();
+  for (const p of wardrobe[3].parts) { const m = new Mesh(p.geo, fabric(hands, p.part === 'dark' ? { color: '#2a2b2e', weave: 0.35, rough: 0.75, mud: 0 } : { color: '#3f5074', weave: 0.7, fuzz: 0.4, mud: 0 })); m.frustumCulled = false; held.add(m); }
+  held.traverse((m) => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = false; } });
   const flash = new Mesh(new PlaneGeometry(0.3, 0.3), new MeshBasicMaterial({ transparent: true, depthWrite: false, map: texture(128, (g) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, '#fff'); r.addColorStop(0.25, '#ffe08a'); r.addColorStop(0.6, '#ff8a1c60'); r.addColorStop(1, '#ff8a1c00'); g.fillStyle = r; g.beginPath(); for (let i = 0; i < 16; i++) { const a = (i / 16) * 6.283, d = i % 2 ? 22 : 64; g.lineTo(64 + Math.cos(a) * d, 64 + Math.sin(a) * d); } g.fill(); }, 1, 1) }));
-  gun.scale.setScalar(0.8); flash.position.set(0, 0.008, -0.83); flash.visible = false; gun.add(flash);
-  const glow = new PointLight('#ffb35c', 0, 7); glow.position.set(0, 0, -0.9); gun.add(glow);
+  flash.position.set(0, 0.006, -0.72); flash.visible = false; gun.add(flash);
+  const glow = new PointLight('#ffb35c', 0, 7); glow.position.set(0, 0, -0.8); gun.add(glow);
   camera.add(gun);
 
   // Sound, all made here
@@ -157,7 +157,7 @@ export function buildRange(canvas, on) {
     const run = Math.min(1, Math.hypot(vel.x, vel.z) / 4.2), wild = 0.0006 + run * 0.045 + Math.min(game.spray, 12) * 0.0006;
     camera.updateMatrixWorld();
     ray.setFromCamera(new Vector2((R() - 0.5) * wild * 2, (R() - 0.5) * wild * 2), camera);
-    const alive = bots.filter((b) => b.state === 'peek' || b.state === 'out').flatMap((b) => b.tilt.children);
+    const alive = bots.filter((b) => b.state === 'peek' || b.state === 'out').flatMap((b) => b.targets);
     const hit = ray.intersectObjects([...solid, ...alive, ...orbs.filter((o) => o.visible), ...duck.children], false)[0];
     const [kx, ky] = SPRAY[Math.min(game.spray, SPRAY.length - 1)];
     view.punchY += (0.006 + ky * 0.0062); view.punchX += kx * 0.0052;
@@ -222,14 +222,14 @@ export function buildRange(canvas, on) {
     const settle = 0.0025 ** dt; view.punchX *= settle; view.punchY *= settle;
     if (game.sinceShot > 0.03) { flash.visible = false; glow.intensity *= 0.001 ** dt; }
     back *= 0.00002 ** dt;
+    gun.scale.setScalar(camera.aspect < 1 ? 0.68 : 0.86);
     const bob = Math.min(1, Math.hypot(vel.x, vel.z) / 4), drop = game.reload ? Math.sin(clamp((1.7 - game.reload) / 1.7) * Math.PI) : 0;
     camera.position.set(me.x, me.y + Math.sin(step * 3.4) * 0.018 * bob, me.z);
     camera.rotation.set(view.pitch + view.punchY, view.yaw - view.punchX, 0, 'YXZ');
     sway.multiplyScalar(0.0006 ** dt);
     const wide = camera.aspect < 1 ? 0.1 : 0.2;
-    gun.position.set(wide + sway.x + Math.cos(step * 1.7) * 0.006 * bob, -0.2 + sway.y - Math.abs(Math.sin(step * 1.7)) * 0.008 * bob - drop * 0.14, -0.24 + back * 0.06);
+    gun.position.set(wide * 0.66 + sway.x + Math.cos(step * 1.7) * 0.006 * bob, -0.15 + sway.y - Math.abs(Math.sin(step * 1.7)) * 0.008 * bob - drop * 0.14, -0.3 + back * 0.05);
     gun.rotation.set(back * 0.055 - drop * 0.35, 0.035 + sway.x * 1.2, drop * 0.5);
-    mag.visible = !(game.reload > 0.5 && game.reload < 1.25);
     renderer.render(scene, camera);
   });
   new ResizeObserver(() => { fit(); if (!moving()) redraw(); }).observe(canvas);
@@ -241,8 +241,10 @@ export function buildRange(canvas, on) {
     start(mode) { clear(); keys.clear(); Object.assign(game, { mode, playing: true, time: 30, ammo: 30, reload: 0, held: false, cool: 0, spray: 0, kills: 0, heads: 0, shots: 0, hits: 0, missed: 0, react: [], wait: 0.5 }); view.yaw = view.pitch = view.punchX = view.punchY = 0; me.set(0, EYE, 9); if (mode === 'orbs') orbs.forEach(moveOrb); on.ammo(30); on.time(30); },
     stop() { if (game.playing) { game.playing = false; game.held = false; clear(); } },
     sens(v) { game.sens = v; },
+    bare(yes) { gun.visible = !yes; },
+    equip(id) { rifle.userData.paint.map = paintOf(id); rifle.userData.paint.needsUpdate = true; },
     get playing() { return game.playing; },
     // Used by the tests: where a live target sits, as an angle from the crosshair
-    aimAt(what) { const b = bots.find((o) => o.state === 'peek' && o.seen > 0.1), o = orbs.find((q) => q.visible), p = what === 'duck' ? duck.position.clone().setY(duck.position.y + 0.2) : o ? o.position.clone() : b && b.g.localToWorld(new Vector3(0, 1.6, 0)); if (!p) return null; p.sub(camera.position); return { yaw: Math.atan2(-p.x, -p.z) - camera.rotation.y, pitch: Math.atan2(p.y, Math.hypot(p.x, p.z)) - camera.rotation.x, k: (game.sens * 0.022 * Math.PI) / 180 }; },
+    aimAt(what) { const b = bots.find((o) => o.state === 'peek' && o.seen > 0.1), o = orbs.find((q) => q.visible), p = what === 'duck' ? duck.position.clone().setY(duck.position.y + 0.2) : o ? o.position.clone() : b && b.g.localToWorld(new Vector3(0, 1.69, 0)); if (!p) return null; p.sub(camera.position); return { yaw: Math.atan2(-p.x, -p.z) - camera.rotation.y, pitch: Math.atan2(p.y, Math.hypot(p.x, p.z)) - camera.rotation.x, k: (game.sens * 0.022 * Math.PI) / 180 }; },
   };
 }

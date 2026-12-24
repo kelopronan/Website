@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Unity shooter, by Devansh Tiwary</title>
-  <meta name="description" content="A shooter in development in Unity, with a playable aim trainer that runs in the browser.">
+  <meta name="description" content="A shooter in development in Unity, with a full game lobby and a playable aim trainer that run in the browser.">
   <link rel="canonical" href="https://kelopronan.github.io/Website/shooter.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Unity shooter, by Devansh Tiwary">
-  <meta property="og:description" content="A shooter in development in Unity, with a playable aim trainer that runs in the browser.">
+  <meta property="og:description" content="A shooter in development in Unity, with a full game lobby and a playable aim trainer that run in the browser.">
   <meta property="og:url" content="https://kelopronan.github.io/Website/shooter.html">
   <meta property="og:image" content="https://kelopronan.github.io/Website/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,69 +20,90 @@
   <link rel="stylesheet" href="/src/worlds/shooter.css">
   <script type="module" src="/src/worlds/shooter.js"></script>
 </head>
-<body class="shooter" data-hint="Every programmer talks to a rubber duck. Yours is standing on a crate.">
+<body class="shooter" data-hint="Every programmer talks to a rubber duck. Yours is standing on a crate, in the aim trainer.">
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="lobby" role="img" aria-label="A game lobby: four operators stand in an overgrown stone courtyard. The one in front holds your rifle and turns his head to follow the mouse."></canvas>
 <header class="top cs">
   <canvas class="contours" aria-hidden="true"></canvas>
   <div class="bar">
     <div class="icons">
-      <a href="./index.html" aria-label="Home" data-say="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></a>
+      <a href="#lobby-home" data-tab="home" aria-label="Lobby" data-say="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></a>
       <button type="button" id="nav-sound" aria-label="Sound" aria-pressed="true" data-say="mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z"/><path class="wave" d="M15 8.5a5 5 0 0 1 0 7M17.6 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-      <button type="button" id="nav-tune" aria-label="Sensitivity settings" data-say="tune"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="m10 2-.5 2.7-1.8.8L5.4 4 4 5.4l1.5 2.3-.8 1.8L2 10v4l2.7.5.8 1.8L4 18.6 5.4 20l2.3-1.5 1.8.8L10 22h4l.5-2.7 1.8-.8 2.3 1.5 1.4-1.4-1.5-2.3.8-1.8L22 14v-4l-2.7-.5-.8-1.8L20 5.4 18.6 4l-2.3 1.5-1.8-.8L14 2zm2 6.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></svg></button>
-      <button id="motion" type="button" aria-pressed="true" aria-label="Motion" data-say="power" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M7 5.6a8 8 0 1 0 10 0" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+      <button type="button" id="nav-tune" aria-label="Settings" data-say="tune"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="m10 2-.5 2.7-1.8.8L5.4 4 4 5.4l1.5 2.3-.8 1.8L2 10v4l2.7.5.8 1.8L4 18.6 5.4 20l2.3-1.5 1.8.8L10 22h4l.5-2.7 1.8-.8 2.3 1.5 1.4-1.4-1.5-2.3.8-1.8L22 14v-4l-2.7-.5-.8-1.8L20 5.4 18.6 4l-2.3 1.5-1.8-.8L14 2zm2 6.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></svg></button>
+      <button type="button" id="nav-quit" aria-label="Quit to the portfolio" data-say="power"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M7 5.6a8 8 0 1 0 10 0" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
     </div>
-    <nav aria-label="Main"><canvas class="bits" aria-hidden="true"></canvas><a href="./index.html#work" data-say="work">Work</a><a href="./resume.html" data-say="resume">Resume</a><a href="#range" class="now" data-say="play">Play</a><a href="mailto:devanshtiwary2911@gmail.com" data-say="email">Email me</a></nav>
-    <a class="brand" href="./index.html" data-say="name">Devansh<span> Tiwary</span></a>
-  </div>
-  <div class="sub">
-    <div class="row"><a href="#range" aria-current="true" data-say="trainer">Aim trainer</a><a href="#radio" data-say="radio">Radio</a><a href="#next" data-say="next">Next map</a></div>
-    <div class="row thin" role="group" aria-label="Mode"><button type="button" data-mode="bots" aria-pressed="true" data-say="bots">Bots</button><button type="button" data-mode="orbs" aria-pressed="false" data-say="orbs">Flicks</button><i></i><button type="button" id="ranked" data-say="ranked">Ranked</button><button type="button" id="friends" data-say="friends">Play with friends</button></div>
+    <nav aria-label="Main"><canvas class="bits" aria-hidden="true"></canvas><a href="#inventory" data-tab="inventory" data-say="inventory">Inventory</a><a href="#loadout" data-tab="loadout" data-say="loadout">Loadout</a><a href="#play" data-tab="play" class="now" data-say="play">Play</a><a href="#store" data-tab="store" data-say="store">Store</a><a href="#news" data-tab="news" data-say="news">News</a></nav>
+    <div class="chat"><ol id="lines" role="log" aria-label="Lobby chat"></ol></div>
   </div>
   <p class="mock" aria-live="polite"></p>
 </header>
-<main id="main" class="wrap">
 
-<div class="hero">
+<aside class="party" aria-label="Your party and friends">
+  <div class="squad"><p><b id="count">4/5</b><span id="clock" role="timer" hidden></span></p><ul id="squad"></ul></div>
+  <ul id="friends-list"></ul>
+</aside>
+
+<main id="main">
+<div class="tags" id="tags"></div>
+<section class="intro" id="lobby-home">
   <h1>Unity shooter</h1>
+  <p>I'm making the real one in Unity. This lobby is where you wait for it.</p>
   <p class="joke">Floyd Lawton never misses. You are not Floyd Lawton.</p>
-</div>
-<div class="range" id="range">
+  <p class="small"><a href="./index.html">Devansh Tiwary</a><button id="hint" type="button" hidden><span id="secret-count"></span><span>Get a hint</span></button></p>
+</section>
+<form class="say" id="say"><label for="line" class="gone">Say something to the lobby</label><input id="line" maxlength="80" autocomplete="off" placeholder="Say something. They'll judge it."><button aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-5 4v-4H3z"/></svg></button></form>
+
+<section class="panel" id="inventory" data-panel><header><h2>Inventory</h2><p>Every project, as a rifle. Pick one to inspect it.</p></header><ul class="items" id="items"></ul></section>
+
+<section class="panel right" id="loadout" data-panel><header><h2>Loadout</h2><p>What I carry into a project. Pick a slot.</p></header>
+  <div class="skinpick"><button type="button" id="prev" aria-label="Previous skin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><p aria-live="polite"><b id="skin-gun"></b><span id="skin-name"></span></p><button type="button" id="next-skin" aria-label="Next skin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></div>
+  <div class="slots" id="slots"></div><p class="slot-line" id="slot-line" role="status"></p></section>
+
+<section class="panel" id="play" data-panel><header><h2>Play</h2><div class="modes" role="group" aria-label="Mode"><button type="button" data-mode="bots" aria-pressed="true">Bots</button><button type="button" data-mode="orbs" aria-pressed="false">Flicks</button><button type="button" id="ranked">Ranked</button><button type="button" id="friends">With friends</button></div></header>
+  <ul class="maps">
+    <li><button type="button" class="map" id="map-aim" aria-pressed="true"><b>aim_devansh</b><span>30 seconds. The bots are bugs. So is your aim.</span></button></li>
+    <li><a class="map" href="./dashboard.html" id="map-dash"><b>de_dashboard</b><span>My first project. Classic map, nobody plays it.</span></a></li>
+    <li><button type="button" class="map locked" id="map-real"><b>The real game</b><span>In progress. No date. You must know the feeling.</span></button></li>
+  </ul>
+  <footer><p id="best"></p><p class="keys">Mouse to aim, WASD to move, R to reload, Esc to quit. Stand still to shoot straight.</p><button type="button" id="go">Go</button></footer></section>
+
+<section class="panel" id="store" data-panel><header><h2>Store</h2><p>Everything is free. I'm not.</p></header>
+  <div class="shop"><a class="offer big" href="mailto:devanshtiwary2911@gmail.com" data-say="email"><b>Hire Devansh</b><span>One developer. Slightly used, works at night, no returns.</span><em>Email me</em></a>
+  <a class="offer" href="./resume.html"><b>Resume</b><span>Two pages. Tradable.</span><em>Free</em></a><a class="offer" href="https://github.com/kelopronan"><b>GitHub</b><span>The source of the problem.</span><em>Free</em></a><a class="offer" href="https://www.linkedin.com/in/devansh-tiwary-128967333/"><b>LinkedIn</b><span>Me, but polite.</span><em>Free</em></a></div>
+  <div class="case"><div class="reel" id="reel" aria-hidden="true"><div id="strip"></div></div><div class="row2"><p id="drop" role="status">The Debug Case. Costs nothing, and it's still a bad deal.</p><button type="button" id="open-case">Open the case</button><button type="button" id="wear-drop" hidden>Equip it</button></div></div></section>
+
+<section class="panel" id="news" data-panel><header><h2>News</h2><p>Patch notes, and answers. Keys 1 to 5 work anywhere.</p></header>
+  <div class="notes">
+  <details name="faq"><summary><b>1</b><span>Can I play the real game?</span></summary><p>No. I saw your score. I am protecting the game.</p></details>
+  <details name="faq"><summary><b>2</b><span>What are you working on?</span></summary><p>Making it feel good to win. You can skip that part. To feel the difference, turn off "Game feel" in the settings and play again: same aim, no soul.</p></details>
+  <details name="faq"><summary><b>3</b><span>What is it made with?</span></summary><p>Unity and C#. I C sharp. You, on the evidence, do not. This lobby is three.js, and the operators are sculpted by a script I run at home like a normal person.</p></details>
+  <details name="faq"><summary><b>4</b><span>When is it out?</span></summary><p>No date. You must know the feeling.</p></details>
+  <details name="faq"><summary><b>5</b><span>Is my aim bad?</span></summary><p>The wall has started a support group.</p></details>
+  </div></section>
+
+<section class="inspect" id="inspect" hidden aria-labelledby="i-name"><button type="button" class="close" id="i-close">Back</button><div><p id="i-tier"></p><h2 id="i-name"></h2><p id="i-kind"></p><p id="i-line"></p><p class="wear"><span id="i-wear"></span><i></i></p><p class="acts"><a id="i-open">Open the project</a><button type="button" id="i-equip">Equip</button></p><p class="mute">Drag to turn it.</p></div></section>
+
+<div class="range" id="range" hidden>
   <div class="view"><canvas role="img" aria-label="An aim trainer: a sandy map with crates, where targets step out of cover"></canvas>
     <div class="hud" aria-hidden="true">
       <div id="time">0:30</div><div class="left"><small>Fixed</small><span id="kills">0</span></div><div class="right"><small>Ammo</small><span id="ammo">30</span></div>
       <ul class="feed"></ul><ul class="talk"></ul><div class="cross"><i></i><i></i><i></i><i></i></div>
     </div>
     <button type="button" id="fire">Fire</button><button type="button" id="leave">Quit</button>
-    <div class="menu">
-      <h2 id="menu-title">aim_devansh</h2>
-      <p id="menu-line" role="status">30 seconds. The bots are bugs. So is your aim.</p>
-      <div id="report" hidden></div>
-      <div class="modes" role="group" aria-label="Mode"><button type="button" data-mode="bots" aria-pressed="true">Bots</button><button type="button" data-mode="orbs" aria-pressed="false">Flicks</button></div>
-      <button type="button" id="play">Play</button>
-      <p class="mute" id="best"></p>
-      <div class="tune"><label for="sens">Sensitivity <output id="sens-out" for="sens"></output></label><input id="sens" type="range" min="0.2" max="6" step="0.05" value="1.6"><label><input type="checkbox" id="fx-sound" checked>Sound</label><label><input type="checkbox" id="fx-juice" checked>Game feel</label></div>
-      <p class="keys mouse">Mouse to aim, WASD to move, R to reload, Esc to quit. Stand still to shoot straight.</p>
+    <div class="menu" hidden>
+      <h2 id="menu-title"></h2><p id="menu-line" role="status"></p><div id="report" hidden></div>
+      <p class="acts"><button type="button" id="again">Again</button><button type="button" id="back">Back to the lobby</button></p>
     </div>
   </div>
 </div>
-<p class="note">Made for this page in three.js. Sensitivity uses the CS scale. It isn't footage of the Unity game.</p>
-
-<section class="wip">
-  <h2 data-rise>The real one is in Unity, and in progress. So am I.</h2>
-  <p class="joke" style="margin-inline:auto">Switch off "Game feel" and play again. Same aim, no soul. That gap is what I'm working on.</p>
-</section>
-
-<section>
-  <div class="radio" id="radio"><h2>Radio messages</h2>
-  <details name="faq"><summary><b>1.</b><span>Can I play it?</span></summary><p>No. I saw your score. I am protecting the game.</p></details>
-  <details name="faq"><summary><b>2.</b><span>What are you working on?</span></summary><p>Making it feel good to win. You can skip that part.</p></details>
-  <details name="faq"><summary><b>3.</b><span>What is it made with?</span></summary><p>Unity and C#. I C sharp. You, on the evidence, do not.</p></details>
-  <details name="faq"><summary><b>4.</b><span>When is it out?</span></summary><p>No date. You must know the feeling.</p></details>
-  <details name="faq"><summary><b>5.</b><span>Is my aim bad?</span></summary><p>The wall has started a support group.</p></details>
-  </div>
-</section>
-<a id="next" class="next to-dashboard" href="./dashboard.html"><div><span>See where it started</span><b>Old dashboard</b></div></a>
 </main>
-<!-- footer -->
+
+<dialog id="ready" aria-labelledby="ready-title"><h2 id="ready-title">Your match is ready</h2><p id="ready-map">aim_devansh</p><button type="button" id="accept">Accept</button><ul id="ticks" aria-hidden="true"><li></li><li></li><li></li><li></li></ul><p id="ready-line" role="status"></p><i class="fuse"></i><button type="button" id="decline">Decline</button></dialog>
+<dialog id="settings" aria-labelledby="set-title"><h2 id="set-title">Settings</h2>
+  <div class="tune"><label for="sens">Sensitivity <output id="sens-out" for="sens"></output></label><input id="sens" type="range" min="0.2" max="6" step="0.05" value="1.6"><label><input type="checkbox" id="fx-sound" checked>Sound</label><label><input type="checkbox" id="fx-juice" checked>Game feel</label><button id="motion" type="button" aria-pressed="true" hidden>Motion</button></div>
+  <p class="mute">Sensitivity uses the CS scale, so yours will work here. In theory.</p><form method="dialog"><button>Done</button></form></dialog>
+<dialog id="quit" aria-labelledby="quit-title"><h2 id="quit-title">Quit to the portfolio?</h2><p id="quit-line"></p><form method="dialog"><a href="./index.html">Quit</a><button>Stay</button></form></dialog>
+<div id="toast" role="status"></div>
+<noscript><p class="nojs">The lobby needs JavaScript. The projects are on the <a href="./index.html#work">home page</a>.</p></noscript>
 </body>
 </html>

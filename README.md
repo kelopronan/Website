@@ -6,7 +6,7 @@ My portfolio. Every project gets its own page, its own header and its own bad jo
 
 <table>
 <tr>
-<td width="50%"><a href="https://kelopronan.github.io/Website/shooter.html"><img src="docs/clips/shooter.webp" alt="The aim trainer: bots step out of cover, get hit, and complain in chat"></a><br><b>Unity shooter.</b> A playable 30-second aim trainer. The bots insult you, and they have a point.</td>
+<td width="50%"><a href="https://kelopronan.github.io/Website/shooter.html"><img src="docs/clips/shooter.webp" alt="A game lobby with four operators in an overgrown courtyard, and an inventory of rifle skins"></a><br><b>Unity shooter.</b> A whole game lobby, with my projects as rifle skins and a playable aim trainer. The squad insults you, and they have a point.</td>
 <td width="50%"><a href="https://kelopronan.github.io/Website/argus.html"><img src="docs/clips/argus.webp" alt="A 3D brain changes colour as it is poked, under an eye that follows the cursor"></a><br><b>ARGUS.</b> Poke the brain, move its personality sliders, and watch it move them back.</td>
 </tr>
 <tr>
@@ -39,6 +39,7 @@ No framework: HTML, CSS, JavaScript and Vite, with three.js for the 3D and Lenis
 | `src/worlds/` | one stylesheet and one script per page |
 | `src/worlds/insults.js` | everything the shooter page says about you |
 | `src/worlds/cloud.js` | the volumetric cloud |
+| `tools/operators.mjs` | the script that sculpts the four operators, no 3D software involved |
 | `src/lib.js` | the motion switch, scroll helpers and secrets counter |
 | `docs/resume.html` | the one source for the resume page and the PDF |
 
